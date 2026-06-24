@@ -155,9 +155,26 @@ nav {
 }
 
 .hero-sub {
-  font-size: 20px; color: var(--sub);
-  line-height: 1.7; max-width: 560px;
+  font-size: 18px; color: var(--sub);
+  line-height: 1.75; max-width: 600px;
   margin-bottom: 40px;
+}
+.hero-sub strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+.hero-punch {
+  display: block;
+  margin-top: 16px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  background: linear-gradient(135deg, var(--indigo), #7C3AED, var(--orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .hero-actions { display: flex; gap: 12px; align-items: center; margin-bottom: 64px; }
@@ -1124,7 +1141,7 @@ footer {
   <div class="hero-content">
     <div class="hero-badge">
       <span class="hero-badge-dot"></span>
-      9 packages · Apache-2.0 · Free forever
+      9 production-ready packages · Apache-2.0 · Open source
     </div>
 
     <h1 class="hero-headline">
@@ -1133,9 +1150,8 @@ footer {
     </h1>
 
     <p class="hero-sub">
-      AI built the feature in two weeks.<br>
-      Shipping it took nine months.<br>
-      These are the tools that close that gap.
+      Most developers building with AI focus entirely on the feature — the thing that makes their product special. Then they ship and realize: there is no login page. No forgot password flow. No sign up form. No reset password email. The basics every user needs from day one were never built. Not because they are hard. Because nobody thinks about them until users are locked out. <strong>We already built them.</strong>
+      <span class="hero-punch">⚡ Integrate in minutes, not months.</span>
     </p>
 
     <div class="hero-actions">
@@ -1188,29 +1204,6 @@ footer {
     </div>
   </div>
 
-  <!-- Stats strip -->
-  <div class="hero-stats">
-    <div class="stat-item">
-      <div class="stat-num">9</div>
-      <div class="stat-label">public packages</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">23</div>
-      <div class="stat-label">live health checks</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">0</div>
-      <div class="stat-label">vendor lock-in</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">Apache-2.0</div>
-      <div class="stat-label">free forever</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">9 months</div>
-      <div class="stat-label">of lessons packaged</div>
-    </div>
-  </div>
 </section>
 
 <!-- THE GAP -->
@@ -1234,7 +1227,7 @@ footer {
     </div>
     <div class="gap-col">
       <div class="gap-col-head col-head-good">✅ What stops you from shipping</div>
-      <div class="gap-row">🔐 <span><strong>Apple Sign In that works on iPad</strong></span></div>
+      <div class="gap-row">🔐 <span><strong>Login that works on every device and platform</strong></span></div>
       <div class="gap-row">💳 <span>Subscription paywall that passes review</span></div>
       <div class="gap-row">📜 <span>Legally defensible GDPR consent records</span></div>
       <div class="gap-row">👥 <span>Team invite flows that handle every edge case</span></div>
@@ -1266,11 +1259,11 @@ footer {
       <div class="pain-card">
         <div class="pain-num">01</div>
         <div class="pain-pkg">@varshylinc/auth-social</div>
-        <h3 class="pain-title">The iPad that locked out every user</h3>
+        <h3 class="pain-title">The login nobody builds correctly — until users can't get in</h3>
         <p class="pain-card-story pain-story">
-          Apple Sign In was working perfectly on iPhone. Then the App Store review team tested on an iPad Air and every sign-in failed — silently. <strong>The fix was two lines of configuration.</strong> iPad sends a different OAuth audience than iPhone. Most implementations only accept one. This package accepts both simultaneously.
+          You build the login screen. It works on your device. You ship. Then Android users report they can't sign in with Google. iPad users get a silent failure on Apple Sign In. Browser users get a different error entirely. <strong>Every platform sends a different token format.</strong> Most implementations only handle one correctly. This package handles all of them — Apple Sign In (with dual-audience for iPad + iPhone), Google Sign In (iOS, Android, and web client IDs simultaneously), and includes ready-to-use SignUpForm and SignInForm components with correct browser autofill attributes.
         </p>
-        <div class="pain-resolution">✓ Dual-audience JWT. iPad + iPhone. One config object.</div>
+        <div class="pain-resolution">✓ Apple + Google. iOS + Android + web. One package. Sign up and sign in forms included.</div>
         <div class="pain-install">
           <span>pnpm add @varshylinc/auth-social</span>
           <button class="copy-btn" onclick="copy(this,'pnpm add @varshylinc/auth-social')">copy</button>
@@ -1426,9 +1419,9 @@ footer {
           <div class="m-stat-label">packages monitored</div>
         </div>
       </div>
-      <a href="https://toolkit-demo-host-production.up.railway.app/health" target="_blank" class="btn-navy">
+      <button onclick="openDashboardModal()" class="btn-navy" style="border:none;cursor:pointer;font-size:15px;">
         Open live dashboard →
-      </a>
+      </button>
     </div>
 
     <!-- 3D browser mockup -->
@@ -1677,7 +1670,7 @@ footer {
       Varshyl Toolkit
     </div>
     <div class="f-brand-desc">
-      The Last Mile to Ship with AI. 9 production-tested packages. Apache-2.0. Free forever. Built by Vagish Kapila.
+      The Last Mile to Ship with AI. 9 production-tested packages. Apache-2.0. Open source. Built by Vagish Kapila.
     </div>
     <div class="f-social">
       <a href="https://github.com/VagishKapila/varshyl-toolkit" target="_blank" class="f-soc-link">
@@ -1721,6 +1714,29 @@ footer {
   <span style="display:flex;align-items:center;gap:8px;"><span style="width:8px;height:8px;background:var(--green);border-radius:50%;display:inline-block;"></span>All systems operational</span>
 </div>
 
+<!-- DASHBOARD MODAL -->
+<div class="modal-overlay" id="dashboardOverlay" onclick="closeDashboardOnBg(event)" style="z-index:1001;">
+  <div class="modal" id="dashboardModal" style="max-width:900px;max-height:92vh;display:flex;flex-direction:column;">
+    <div class="modal-header" style="display:flex;align-items:center;justify-content:space-between;padding:20px 28px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(16,185,129,0.2);"></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--sub);">toolkit-demo-host-production.up.railway.app/health</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="https://toolkit-demo-host-production.up.railway.app/health" target="_blank" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--indigo);text-decoration:none;padding:4px 10px;border:1px solid rgba(79,70,229,0.2);border-radius:6px;background:rgba(79,70,229,0.05);">Open full page ↗</a>
+        <button class="modal-close" onclick="closeDashboardModal()" style="position:static;flex-shrink:0;">✕</button>
+      </div>
+    </div>
+    <iframe
+      id="dashboardFrame"
+      src=""
+      style="flex:1;border:none;border-radius:0 0 24px 24px;min-height:600px;"
+      loading="lazy"
+      title="Varshyl Toolkit Health Dashboard"
+    ></iframe>
+  </div>
+</div>
+
 <!-- MODAL -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBg(event)">
   <div class="modal" id="modal">
@@ -1738,7 +1754,7 @@ footer {
 const PACKAGES = {
   'auth-social': {
     pkg: '@varshylinc/auth-social · v0.6.1',
-    title: 'The iPad that locked out every user',
+    title: 'The login nobody builds correctly — until users can\'t get in',
     story: `<p>Apple Sign In was working perfectly on iPhone. The login flow was clean. Users were authenticating without issues. Then the App Store review team tested on an iPad Air — and every single sign-in failed, silently, with no error message.</p>
 
 <p>The bug took two days to find. The fix was two lines of configuration. Here is what was happening: when a user signs in with Apple on an iPhone, Apple sends a JWT token with your <strong>iOS bundle ID</strong> as the audience. But when that same user signs in on an iPad — or on the web — Apple sends a JWT with your <strong>web Services ID</strong> as the audience. Most server-side implementations only accept one of these. The other one fails verification. The user sees nothing. The developer sees a 401 and no useful error.</p>
@@ -2006,7 +2022,27 @@ function closeModalOnBg(e) {
   if (e.target === document.getElementById('modalOverlay')) closeModal();
 }
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+// ── DASHBOARD MODAL ──
+function openDashboardModal() {
+  const frame = document.getElementById('dashboardFrame');
+  if (!frame.src || frame.src === window.location.href) {
+    frame.src = 'https://toolkit-demo-host-production.up.railway.app/health';
+  }
+  document.getElementById('dashboardOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeDashboardModal() {
+  document.getElementById('dashboardOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeDashboardOnBg(e) {
+  if (e.target === document.getElementById('dashboardOverlay')) closeDashboardModal();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeDashboardModal(); }
+});
+
 
 function copyInstall(btn, text) {
   navigator.clipboard?.writeText(text).then(() => {
@@ -2019,7 +2055,7 @@ function copyInstall(btn, text) {
 // ── WIRE UP CARDS ──
 // Map card titles to package keys
 const CARD_MAP = {
-  'The iPad that locked out every user': 'auth-social',
+  'The login nobody builds correctly — until users can\'t get in': 'auth-social',
   'Rejected for missing seven words': 'mobile-payments',
   'The boolean that cannot win a court case': 'onboarding-consent-engine',
   '12% push delivery. Cause: three years of dead tokens.': 'notifications',
