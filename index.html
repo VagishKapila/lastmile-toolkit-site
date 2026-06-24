@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Last Mile to Ship with AI — Varshyl Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white:   #FFFFFF;
+  --off:     #F7F8FC;
+  --soft:    #EEF0F8;
+  --border:  #E2E5F0;
+  --smoke:   #CBD0E4;
+  --sub:     #6B7280;
+  --body:    #374151;
+  --deep:    #111827;
+  --navy:    #0D1B40;
+  --indigo:  #4F46E5;
+  --orange:  #F97316;
+  --orange2: #EA580C;
+  --green:   #10B981;
+  --red:     #EF4444;
+  --blue:    #3B82F6;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.1), 0 8px 24px rgba(0,0,0,0.06);
+  --shadow-xl: 0 40px 100px rgba(13,27,64,0.12), 0 16px 40px rgba(13,27,64,0.08);
+  --shadow-float: 0 30px 80px rgba(79,70,229,0.15), 0 10px 30px rgba(0,0,0,0.08);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--body);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 16px; font-weight: 800;
+  color: var(--navy); text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+  letter-spacing: -0.02em;
+}
+.nav-logo-mark {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--indigo), #7C3AED);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800; color: white;
+  box-shadow: 0 4px 12px rgba(79,70,229,0.4);
+}
+.nav-links { display: flex; align-items: center; gap: 8px; }
+.nav-links a {
+  font-size: 14px; font-weight: 500;
+  color: var(--sub); text-decoration: none;
+  padding: 6px 14px; border-radius: 8px;
+  transition: all 0.15s;
+}
+.nav-links a:hover { color: var(--deep); background: var(--off); }
+.nav-btn {
+  background: var(--navy) !important;
+  color: white !important;
+  padding: 8px 20px !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s !important;
+}
+.nav-btn:hover {
+  background: var(--indigo) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 16px rgba(79,70,229,0.3) !important;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--white);
+  padding: 80px 48px 0;
+  position: relative;
+  overflow: hidden;
+  min-height: 90vh;
+  display: flex; flex-direction: column;
+}
+
+/* Subtle grid background */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.4;
+  mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,0.3) 20%, rgba(0,0,0,0.3) 60%, transparent);
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(79,70,229,0.07);
+  border: 1px solid rgba(79,70,229,0.15);
+  color: var(--indigo);
+  font-size: 13px; font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 32px;
+  width: fit-content;
+  position: relative;
+}
+.hero-badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--indigo);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 720px; }
+
+.hero-headline {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(48px, 6vw, 88px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.04em;
+  color: var(--navy);
+  margin-bottom: 24px;
+}
+.hero-headline .highlight {
+  background: linear-gradient(135deg, var(--indigo), #7C3AED, var(--orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 20px; color: var(--sub);
+  line-height: 1.7; max-width: 560px;
+  margin-bottom: 40px;
+}
+
+.hero-actions { display: flex; gap: 12px; align-items: center; margin-bottom: 64px; }
+
+.btn-navy {
+  background: var(--navy);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-weight: 600; font-size: 15px;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: var(--shadow-md);
+  transition: all 0.2s;
+}
+.btn-navy:hover {
+  background: var(--indigo);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(79,70,229,0.3);
+}
+.btn-outline {
+  background: white;
+  border: 1.5px solid var(--border);
+  color: var(--body);
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-weight: 500; font-size: 15px;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+}
+.btn-outline:hover { border-color: var(--smoke); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+
+/* 3D floating package cards in hero */
+.hero-3d-scene {
+  position: absolute;
+  right: -40px; top: 50%;
+  transform: translateY(-50%);
+  width: 580px; height: 500px;
+  perspective: 1200px;
+}
+
+.pkg-card-3d {
+  position: absolute;
+  background: white;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(255,255,255,0.8);
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.pkg-card-3d:hover {
+  transform: translateZ(20px) !important;
+  box-shadow: 0 50px 120px rgba(13,27,64,0.18) !important;
+}
+
+.pkg-card-3d .pkg-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; margin-bottom: 10px;
+}
+.pkg-card-3d .pkg-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 500;
+  color: var(--sub); margin-bottom: 4px;
+}
+.pkg-card-3d .pkg-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 14px; font-weight: 700;
+  color: var(--navy); line-height: 1.3;
+}
+.pkg-card-3d .pkg-badge-ok {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px; font-weight: 600;
+  padding: 2px 8px; border-radius: 4px;
+  margin-top: 8px;
+}
+.badge-green { background: rgba(16,185,129,0.1); color: var(--green); }
+.badge-orange { background: rgba(249,115,22,0.1); color: var(--orange2); }
+.badge-indigo { background: rgba(79,70,229,0.1); color: var(--indigo); }
+
+/* Card positions — 3D arrangement */
+.card-1 { left: 40px; top: 20px;
+  transform: rotateY(-15deg) rotateX(5deg) translateZ(60px);
+  width: 200px;
+  animation: float-1 6s ease-in-out infinite;
+}
+.card-2 { left: 200px; top: 80px;
+  transform: rotateY(-10deg) rotateX(3deg) translateZ(120px);
+  width: 220px;
+  animation: float-2 7s ease-in-out infinite 1s;
+}
+.card-3 { left: 40px; top: 210px;
+  transform: rotateY(-18deg) rotateX(8deg) translateZ(40px);
+  width: 190px;
+  animation: float-3 5.5s ease-in-out infinite 0.5s;
+}
+.card-4 { left: 210px; top: 260px;
+  transform: rotateY(-12deg) rotateX(4deg) translateZ(100px);
+  width: 230px;
+  animation: float-1 6.5s ease-in-out infinite 2s;
+}
+.card-5 { left: 80px; top: 380px;
+  transform: rotateY(-14deg) rotateX(6deg) translateZ(80px);
+  width: 210px;
+  animation: float-2 7.5s ease-in-out infinite 0.8s;
+}
+
+@keyframes float-1 {
+  0%, 100% { transform: rotateY(-15deg) rotateX(5deg) translateZ(60px) translateY(0); }
+  50% { transform: rotateY(-15deg) rotateX(5deg) translateZ(60px) translateY(-10px); }
+}
+@keyframes float-2 {
+  0%, 100% { transform: rotateY(-10deg) rotateX(3deg) translateZ(120px) translateY(0); }
+  50% { transform: rotateY(-10deg) rotateX(3deg) translateZ(120px) translateY(-14px); }
+}
+@keyframes float-3 {
+  0%, 100% { transform: rotateY(-18deg) rotateX(8deg) translateZ(40px) translateY(0); }
+  50% { transform: rotateY(-18deg) rotateX(8deg) translateZ(40px) translateY(-8px); }
+}
+
+/* 3D sphere orb */
+.orb-3d {
+  position: absolute;
+  right: 450px; top: -60px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%,
+    rgba(255,255,255,0.9) 0%,
+    rgba(99,102,241,0.6) 30%,
+    rgba(79,70,229,0.9) 60%,
+    rgba(49,46,129,1) 100%
+  );
+  box-shadow:
+    inset -20px -20px 40px rgba(0,0,0,0.25),
+    inset 10px 10px 20px rgba(255,255,255,0.3),
+    0 40px 80px rgba(79,70,229,0.3),
+    0 20px 40px rgba(79,70,229,0.15);
+  animation: orb-rotate 8s ease-in-out infinite;
+}
+.orb-3d::before {
+  content: '';
+  position: absolute;
+  top: 15%; left: 20%;
+  width: 35%; height: 25%;
+  background: radial-gradient(ellipse, rgba(255,255,255,0.7), transparent);
+  border-radius: 50%;
+  transform: rotate(-30deg);
+}
+@keyframes orb-rotate {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-12px) rotate(2deg); }
+  66% { transform: translateY(6px) rotate(-1deg); }
+}
+
+.orb-sm {
+  position: absolute;
+  right: 200px; top: 280px;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%,
+    rgba(255,255,255,0.9),
+    rgba(249,115,22,0.7) 40%,
+    rgba(234,88,12,1) 100%
+  );
+  box-shadow:
+    inset -10px -10px 20px rgba(0,0,0,0.2),
+    inset 5px 5px 10px rgba(255,255,255,0.4),
+    0 20px 40px rgba(249,115,22,0.3);
+  animation: orb-rotate 5s ease-in-out infinite reverse 1s;
+}
+
+/* Stats strip */
+.hero-stats {
+  display: flex; gap: 0;
+  border-top: 1px solid var(--border);
+  position: relative; z-index: 2;
+  background: white;
+}
+.stat-item {
+  flex: 1;
+  padding: 24px 32px;
+  border-right: 1px solid var(--border);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 32px; font-weight: 800;
+  color: var(--navy); line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label { font-size: 13px; color: var(--sub); font-weight: 500; }
+
+/* ── SECTION LABELS ── */
+.section-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--indigo);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.section-eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--indigo); border-radius: 1px; }
+
+/* ── GAP SECTION ── */
+.gap-section {
+  padding: 120px 48px;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+.gap-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.gap-headline {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(36px, 4vw, 60px);
+  font-weight: 800; letter-spacing: -0.03em;
+  line-height: 1.05; color: white;
+  max-width: 800px; margin-bottom: 16px;
+  position: relative;
+}
+.gap-sub { font-size: 18px; color: rgba(255,255,255,0.55); margin-bottom: 64px; position: relative; }
+
+.gap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  position: relative;
+}
+.gap-col {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.gap-col-head {
+  padding: 16px 24px;
+  font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; gap: 8px;
+}
+.col-head-bad { background: rgba(239,68,68,0.15); color: #FCA5A5; }
+.col-head-good { background: rgba(16,185,129,0.15); color: #6EE7B7; }
+
+.gap-row {
+  padding: 14px 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 15px; color: rgba(255,255,255,0.75);
+  display: flex; align-items: center; gap: 10px;
+}
+.gap-row strong { color: white; }
+
+.gap-quote-block {
+  margin-top: 64px;
+  position: relative;
+  padding: 48px;
+  background: linear-gradient(135deg, rgba(79,70,229,0.15), rgba(124,58,237,0.1));
+  border: 1px solid rgba(79,70,229,0.3);
+  border-radius: 24px;
+}
+.gap-quote-text {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: white;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+.gap-quote-text .accent { color: rgba(165,180,252,1); font-style: normal; font-weight: 700; }
+.gap-quote-attr { font-size: 14px; color: rgba(255,255,255,0.4); font-family: 'JetBrains Mono', monospace; }
+
+/* ── PAIN POINTS ── */
+.pain-section { padding: 120px 48px; background: var(--off); }
+
+.pain-header { margin-bottom: 64px; }
+.pain-headline {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 800; letter-spacing: -0.03em;
+  line-height: 1.1; color: var(--navy);
+  max-width: 640px;
+}
+.pain-headline .orange { color: var(--orange2); }
+
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* 3D flip card effect */
+.pain-card-wrap {
+  perspective: 1000px;
+  height: auto;
+}
+.pain-card {
+  background: white;
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.pain-card:hover {
+  transform: translateY(-6px) rotateX(2deg);
+  box-shadow: var(--shadow-xl);
+  border-color: rgba(79,70,229,0.2);
+}
+.pain-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--indigo), #7C3AED, var(--orange));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.pain-card:hover::before { opacity: 1; }
+
+.pain-num {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 72px; font-weight: 900;
+  color: var(--soft);
+  line-height: 1;
+  position: absolute; right: 28px; top: 20px;
+  letter-spacing: -0.05em;
+  transition: color 0.3s;
+}
+.pain-card:hover .pain-num { color: rgba(79,70,229,0.06); }
+
+.pain-pkg {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 500;
+  color: var(--indigo);
+  background: rgba(79,70,229,0.07);
+  padding: 4px 10px; border-radius: 6px;
+  display: inline-block; margin-bottom: 14px;
+}
+
+.pain-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 22px; font-weight: 800;
+  line-height: 1.2; color: var(--navy);
+  margin-bottom: 14px; letter-spacing: -0.01em;
+  position: relative;
+}
+
+.pain-story {
+  font-size: 15px; color: var(--sub);
+  line-height: 1.75; margin-bottom: 20px;
+  position: relative;
+}
+.pain-story strong { color: var(--body); font-weight: 600; }
+
+.pain-resolution {
+  padding: 14px 16px;
+  background: rgba(16,185,129,0.07);
+  border: 1px solid rgba(16,185,129,0.2);
+  border-radius: 10px;
+  font-size: 13px; font-weight: 600;
+  color: #047857;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.pain-install {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--off);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; color: var(--body);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.copy-btn {
+  background: none; border: none; cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--sub);
+  padding: 2px 8px; border-radius: 4px;
+  transition: all 0.15s;
+}
+.copy-btn:hover { background: var(--border); color: var(--navy); }
+
+.pain-card.wide { grid-column: 1 / -1; }
+
+/* ── 3D BROWSER MOCKUP ── */
+.mockup-section {
+  padding: 120px 48px;
+  background: white;
+}
+.mockup-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+.mockup-text {}
+.mockup-headline {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 800; letter-spacing: -0.02em;
+  line-height: 1.1; color: var(--navy);
+  margin-bottom: 20px;
+}
+.mockup-headline .green { color: var(--green); }
+.mockup-body { font-size: 16px; color: var(--sub); line-height: 1.8; margin-bottom: 32px; }
+.mockup-stats { display: flex; gap: 40px; margin-bottom: 32px; }
+.m-stat-num {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 40px; font-weight: 800;
+  color: var(--green); line-height: 1;
+}
+.m-stat-label { font-size: 12px; color: var(--sub); font-family: 'JetBrains Mono', monospace; margin-top: 4px; }
+
+/* 3D browser window */
+.browser-3d {
+  background: white;
+  border-radius: 16px;
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  transform: perspective(1200px) rotateY(-8deg) rotateX(3deg);
+  transition: transform 0.4s ease;
+  border: 1px solid var(--border);
+}
+.browser-3d:hover {
+  transform: perspective(1200px) rotateY(-4deg) rotateX(1deg);
+}
+.browser-bar {
+  background: var(--off);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.browser-dot { width: 10px; height: 10px; border-radius: 50%; }
+.browser-url {
+  flex: 1; margin-left: 8px;
+  background: white; border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 12px;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--sub);
+}
+.browser-body { padding: 16px; }
+
+.hd-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 16px; font-weight: 800; color: var(--navy);
+  margin-bottom: 4px;
+}
+.hd-sub { font-size: 11px; color: var(--sub); margin-bottom: 16px; font-family: 'JetBrains Mono', monospace; }
+
+.hd-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 8px;
+  margin-bottom: 4px;
+  transition: background 0.15s;
+  animation: row-appear 0.4s ease both;
+}
+.hd-row:hover { background: var(--off); }
+
+@keyframes row-appear {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.hd-icon {
+  width: 20px; height: 20px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; flex-shrink: 0;
+}
+.icon-pass { background: rgba(16,185,129,0.12); color: var(--green); }
+.icon-skip { background: rgba(249,115,22,0.1); color: var(--orange); }
+
+.hd-label { flex: 1; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--sub); }
+.hd-time { font-size: 10px; color: var(--smoke); font-family: 'JetBrains Mono', monospace; }
+
+.hd-progress {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: rgba(16,185,129,0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(16,185,129,0.15);
+  display: flex; align-items: center; gap: 12px;
+}
+.prog-bar { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--green); border-radius: 2px; width: 82%; animation: fill-bar 1.5s ease 0.5s both; }
+@keyframes fill-bar { from { width: 0; } }
+.prog-label { font-size: 11px; color: var(--green); font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+
+/* ── INSTALL ORDER ── */
+.order-section { padding: 120px 48px; background: var(--off); }
+.order-headline {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 800; letter-spacing: -0.02em;
+  line-height: 1.1; color: var(--navy);
+  max-width: 600px; margin-bottom: 64px;
+}
+
+.order-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.order-card {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s ease;
+  position: relative;
+}
+.order-card:hover {
+  transform: translateY(-4px) perspective(600px) rotateX(2deg);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(79,70,229,0.2);
+}
+.order-num {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 40px; font-weight: 900;
+  color: var(--soft);
+  line-height: 1; margin-bottom: 12px;
+  transition: color 0.2s;
+}
+.order-card:hover .order-num { color: rgba(79,70,229,0.12); }
+.order-pkg { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--indigo); margin-bottom: 8px; font-weight: 500; }
+.order-desc { font-size: 14px; color: var(--sub); line-height: 1.6; }
+
+/* ── VIDEOS ── */
+.video-section { padding: 120px 48px; background: white; }
+.video-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+.video-headline {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 800; letter-spacing: -0.02em;
+  line-height: 1.1; color: var(--navy);
+}
+.video-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 16px;
+}
+.video-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.video-card:hover {
+  transform: translateY(-6px) perspective(800px) rotateX(2deg);
+  box-shadow: var(--shadow-xl);
+}
+.video-card.big { grid-row: span 2; }
+.video-thumb {
+  aspect-ratio: 16/9;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.video-card.big .video-thumb { min-height: 260px; aspect-ratio: auto; }
+
+.video-thumb-inner {
+  position: absolute; inset: 0;
+}
+.thumb-navy { background: linear-gradient(135deg, var(--navy) 0%, #1E3A8A 100%); }
+.thumb-orange { background: linear-gradient(135deg, #FF6B35 0%, #F97316 100%); }
+.thumb-indigo { background: linear-gradient(135deg, var(--indigo) 0%, #7C3AED 100%); }
+.thumb-green { background: linear-gradient(135deg, #059669 0%, #10B981 100%); }
+
+.thumb-content { position: relative; z-index: 1; text-align: center; padding: 24px; }
+.thumb-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.7); margin-bottom: 12px;
+}
+.thumb-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 20px; font-weight: 800;
+  color: white; line-height: 1.2; margin-bottom: 16px;
+}
+.video-card.big .thumb-title { font-size: 26px; margin-bottom: 12px; }
+.thumb-sub { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.5; }
+
+.play-btn {
+  width: 48px; height: 48px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.3);
+  transition: all 0.2s;
+}
+.video-card:hover .play-btn { background: rgba(255,255,255,0.35); transform: scale(1.1); }
+.play-btn::after {
+  content: '';
+  border: 7px solid transparent;
+  border-left: 12px solid white;
+  margin-left: 3px;
+}
+.video-dur {
+  position: absolute; bottom: 10px; right: 12px;
+  background: rgba(0,0,0,0.5);
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: white;
+  padding: 2px 8px; border-radius: 4px; backdrop-filter: blur(4px);
+}
+.video-info { padding: 20px; }
+.video-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--indigo); margin-bottom: 6px; }
+.video-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+.video-card.big .video-title { font-size: 18px; }
+
+/* ── FOUNDER ── */
+.founder-section { padding: 120px 48px; background: var(--off); }
+.founder-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+.founder-card-3d {
+  background: white;
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--border);
+  transform: perspective(1000px) rotateY(6deg) rotateX(-2deg);
+  transition: transform 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+.founder-card-3d:hover {
+  transform: perspective(1000px) rotateY(3deg) rotateX(-1deg);
+}
+.founder-card-3d::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--indigo), #7C3AED, var(--orange));
+}
+
+.founder-avatar {
+  width: 80px; height: 80px; border-radius: 20px;
+  background: linear-gradient(135deg, var(--navy), var(--indigo));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(13,27,64,0.2);
+}
+.founder-name {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 24px; font-weight: 800; color: var(--navy);
+  margin-bottom: 4px; letter-spacing: -0.01em;
+}
+.founder-title { font-size: 14px; color: var(--sub); margin-bottom: 24px; }
+.founder-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.founder-tag {
+  padding: 4px 12px; border-radius: 100px;
+  font-size: 12px; font-weight: 500;
+  background: var(--off); color: var(--body);
+  border: 1px solid var(--border);
+}
+.founder-links { display: flex; gap: 10px; flex-direction: column; }
+.founder-link-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: 10px;
+  background: var(--off); border: 1px solid var(--border);
+  text-decoration: none; color: var(--body); font-size: 14px;
+  transition: all 0.15s;
+}
+.founder-link-item:hover { border-color: var(--indigo); color: var(--indigo); }
+.founder-link-icon { width: 20px; text-align: center; }
+
+.founder-text {}
+.founder-story {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 700; line-height: 1.35;
+  color: var(--navy); margin-bottom: 24px; letter-spacing: -0.01em;
+}
+.founder-story .orange { color: var(--orange2); }
+.founder-body { font-size: 16px; color: var(--sub); line-height: 1.85; margin-bottom: 32px; }
+.founder-body p + p { margin-top: 16px; }
+
+/* ── NEWSLETTER ── */
+.nl-section {
+  padding: 80px 48px;
+  background: linear-gradient(135deg, var(--navy) 0%, #1E1B4B 100%);
+  position: relative; overflow: hidden;
+}
+.nl-section::before {
+  content: '';
+  position: absolute; top: -50%; right: -10%;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(79,70,229,0.3), transparent 70%);
+}
+.nl-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 48px;
+  position: relative; z-index: 1;
+}
+.nl-head { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800; color: white; margin-bottom: 8px; letter-spacing: -0.02em; }
+.nl-sub { font-size: 15px; color: rgba(255,255,255,0.55); }
+.nl-form { display: flex; gap: 12px; flex-shrink: 0; }
+.nl-input {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: white; padding: 13px 20px;
+  border-radius: 10px; font-size: 15px;
+  width: 280px; outline: none;
+  font-family: 'Inter', sans-serif;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s;
+}
+.nl-input:focus { border-color: rgba(79,70,229,0.6); }
+.nl-input::placeholder { color: rgba(255,255,255,0.35); }
+.nl-btn {
+  background: var(--indigo); color: white;
+  border: none; padding: 13px 24px;
+  border-radius: 10px; font-weight: 700; font-size: 15px;
+  cursor: pointer; font-family: 'Inter', sans-serif;
+  transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(79,70,229,0.4);
+}
+.nl-btn:hover { background: #4338CA; transform: translateY(-1px); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 64px 48px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  background: white;
+}
+.f-brand-desc { font-size: 14px; color: var(--sub); line-height: 1.6; max-width: 280px; margin-top: 12px; }
+.f-social { display: flex; gap: 8px; margin-top: 20px; }
+.f-soc-link {
+  width: 36px; height: 36px; border-radius: 8px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--sub); text-decoration: none; font-size: 13px;
+  transition: all 0.15s;
+}
+.f-soc-link:hover { border-color: var(--indigo); color: var(--indigo); background: rgba(79,70,229,0.05); }
+.f-col-label { font-size: 12px; font-weight: 600; color: var(--deep); margin-bottom: 16px; letter-spacing: 0.02em; }
+.f-links { display: flex; flex-direction: column; gap: 10px; }
+.f-link { font-size: 14px; color: var(--sub); text-decoration: none; transition: color 0.15s; }
+.f-link:hover { color: var(--indigo); }
+
+.footer-bottom {
+  padding: 20px 48px;
+  border-top: 1px solid var(--border);
+  background: white;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; color: var(--sub);
+}
+.footer-bottom a { color: var(--sub); text-decoration: none; }
+.footer-bottom a:hover { color: var(--indigo); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero-3d-scene { display: none; }
+  .hero-headline { font-size: 52px; }
+}
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  section, .pain-section, .gap-section, .mockup-section,
+  .order-section, .video-section, .founder-section { padding: 80px 24px; }
+  .hero { padding: 60px 24px 0; }
+  .hero-headline { font-size: 42px; }
+  .gap-grid, .pain-grid, .mockup-inner, .founder-inner,
+  .order-grid, .video-grid { grid-template-columns: 1fr; }
+  .pain-card.wide { grid-column: 1; }
+  .video-card.big { grid-row: auto; }
+  footer { grid-template-columns: 1fr 1fr; }
+  .nl-inner { flex-direction: column; }
+  .nl-form { flex-direction: column; }
+  .nl-input { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-mark">V</div>
+    Varshyl Toolkit
+  </a>
+  <div class="nav-links">
+    <a href="#gap">The Problem</a>
+    <a href="#tools">Tools</a>
+    <a href="#health">Health</a>
+    <a href="https://github.com/VagishKapila/varshyl-toolkit" target="_blank">GitHub</a>
+    <a href="https://npmjs.com/org/varshylinc" target="_blank" class="nav-btn">npm ↗</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      9 packages · Apache-2.0 · Free forever
+    </div>
+
+    <h1 class="hero-headline">
+      The last mile<br>
+      <span class="highlight">to ship with AI.</span>
+    </h1>
+
+    <p class="hero-sub">
+      AI built the feature in two weeks.<br>
+      Shipping it took nine months.<br>
+      These are the tools that close that gap.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#tools" class="btn-navy">Explore the tools →</a>
+      <a href="https://github.com/VagishKapila/varshyl-toolkit" target="_blank" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        Star on GitHub
+      </a>
+    </div>
+  </div>
+
+  <!-- 3D floating cards -->
+  <div class="hero-3d-scene">
+    <div class="orb-3d"></div>
+    <div class="orb-sm"></div>
+
+    <div class="pkg-card-3d card-1">
+      <div class="pkg-icon" style="background:rgba(79,70,229,0.1);">🔐</div>
+      <div class="pkg-name">auth-social</div>
+      <div class="pkg-title">Apple + Google Sign In</div>
+      <div class="pkg-badge-ok badge-indigo">v0.6.1</div>
+    </div>
+
+    <div class="pkg-card-3d card-2">
+      <div class="pkg-icon" style="background:rgba(16,185,129,0.1);">💳</div>
+      <div class="pkg-name">mobile-payments</div>
+      <div class="pkg-title">Compliant Paywalls</div>
+      <div class="pkg-badge-ok badge-green">App Store Ready</div>
+    </div>
+
+    <div class="pkg-card-3d card-3">
+      <div class="pkg-icon" style="background:rgba(249,115,22,0.1);">🔔</div>
+      <div class="pkg-name">notifications</div>
+      <div class="pkg-title">FCM Push + Broadcast</div>
+      <div class="pkg-badge-ok badge-orange">v0.1.0</div>
+    </div>
+
+    <div class="pkg-card-3d card-4">
+      <div class="pkg-icon" style="background:rgba(79,70,229,0.1);">🤖</div>
+      <div class="pkg-name">soren-screen</div>
+      <div class="pkg-title">AI Assistant Screen</div>
+      <div class="pkg-badge-ok badge-indigo">pgvector + Voice</div>
+    </div>
+
+    <div class="pkg-card-3d card-5">
+      <div class="pkg-icon" style="background:rgba(16,185,129,0.1);">✓</div>
+      <div class="pkg-name">capacitor-build-verify</div>
+      <div class="pkg-title">Pre-Submission Check</div>
+      <div class="pkg-badge-ok badge-green">Zero Rejections</div>
+    </div>
+  </div>
+
+  <!-- Stats strip -->
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">9</div>
+      <div class="stat-label">public packages</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">23</div>
+      <div class="stat-label">live health checks</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0</div>
+      <div class="stat-label">vendor lock-in</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">Apache-2.0</div>
+      <div class="stat-label">free forever</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">9 months</div>
+      <div class="stat-label">of lessons packaged</div>
+    </div>
+  </div>
+</section>
+
+<!-- THE GAP -->
+<section class="gap-section" id="gap">
+  <div class="section-eyebrow" style="color:rgba(165,180,252,0.8);">
+    <div style="width:28px;height:2px;background:rgba(165,180,252,0.6);border-radius:1px;"></div>
+    The AI builder gap
+  </div>
+
+  <h2 class="gap-headline">Most AI builders think they have a product when the feature works.</h2>
+  <p class="gap-sub">In reality, that is usually the beginning.</p>
+
+  <div class="gap-grid">
+    <div class="gap-col">
+      <div class="gap-col-head col-head-bad">❌ What AI helps you build fast</div>
+      <div class="gap-row">🤖 <span>The feature that makes your product different</span></div>
+      <div class="gap-row">⚡ <span>Business logic and user flows</span></div>
+      <div class="gap-row">🎨 <span>UI that looks great in a browser</span></div>
+      <div class="gap-row">🗄️ <span>Database schema and API routes</span></div>
+      <div class="gap-row">📱 <span><strong>The app running on localhost</strong></span></div>
+    </div>
+    <div class="gap-col">
+      <div class="gap-col-head col-head-good">✅ What stops you from shipping</div>
+      <div class="gap-row">🔐 <span><strong>Apple Sign In that works on iPad</strong></span></div>
+      <div class="gap-row">💳 <span>Subscription paywall that passes review</span></div>
+      <div class="gap-row">📜 <span>Legally defensible GDPR consent records</span></div>
+      <div class="gap-row">👥 <span>Team invite flows that handle every edge case</span></div>
+      <div class="gap-row">📦 <span><strong>The correct Capacitor build command</strong></span></div>
+    </div>
+  </div>
+
+  <div class="gap-quote-block">
+    <p class="gap-quote-text">
+      The Varshyl Toolkit is the <span class="accent">operating manual for the final 20%</span> of software development that nobody explains when you're building with AI. The tools are the proof. The lessons and stories are what attract people.
+    </p>
+    <div class="gap-quote-attr">— Vagish Kapila · Founder, Varshyl Inc. · Pleasanton, CA</div>
+  </div>
+</section>
+
+<!-- PAIN POINTS -->
+<section class="pain-section" id="tools">
+  <div class="section-eyebrow">The tools</div>
+  <div class="pain-header">
+    <h2 class="pain-headline">
+      Each package started as a<br>
+      <span class="orange">real failure</span> during a real launch.
+    </h2>
+  </div>
+
+  <div class="pain-grid">
+
+    <div class="pain-card-wrap">
+      <div class="pain-card">
+        <div class="pain-num">01</div>
+        <div class="pain-pkg">@varshylinc/auth-social</div>
+        <h3 class="pain-title">The iPad that locked out every user</h3>
+        <p class="pain-card-story pain-story">
+          Apple Sign In was working perfectly on iPhone. Then the App Store review team tested on an iPad Air and every sign-in failed — silently. <strong>The fix was two lines of configuration.</strong> iPad sends a different OAuth audience than iPhone. Most implementations only accept one. This package accepts both simultaneously.
+        </p>
+        <div class="pain-resolution">✓ Dual-audience JWT. iPad + iPhone. One config object.</div>
+        <div class="pain-install">
+          <span>pnpm add @varshylinc/auth-social</span>
+          <button class="copy-btn" onclick="copy(this,'pnpm add @varshylinc/auth-social')">copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pain-card-wrap">
+      <div class="pain-card">
+        <div class="pain-num">02</div>
+        <div class="pain-pkg">@varshylinc/mobile-payments</div>
+        <h3 class="pain-title">Rejected for missing seven words</h3>
+        <p class="pain-card-story pain-story">
+          The App Store rejected the subscription screen. Not for a bug. For missing the exact phrase <strong>"Payment will be charged to your Apple ID account."</strong> Apple Guideline 3.1.1 requires specific legal text on every paywall. This package includes all required disclosures automatically.
+        </p>
+        <div class="pain-resolution">✓ Apple 3.1.1 + Google Play compliant. Grants + promo codes.</div>
+        <div class="pain-install">
+          <span>pnpm add @varshylinc/mobile-payments</span>
+          <button class="copy-btn" onclick="copy(this,'pnpm add @varshylinc/mobile-payments')">copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pain-card-wrap">
+      <div class="pain-card">
+        <div class="pain-num">03</div>
+        <div class="pain-pkg">@varshylinc/onboarding-consent-engine</div>
+        <h3 class="pain-title">The boolean that cannot win a court case</h3>
+        <p class="pain-card-story pain-story">
+          Most apps store consent as <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--off);padding:1px 5px;border-radius:3px;">agreed: true</code>. GDPR Article 7 requires you to prove what version the user agreed to, when, and from where. <strong>A boolean proves nothing.</strong> This package stores the version, timestamp, and IP address.
+        </p>
+        <div class="pain-resolution">✓ Versioned consent. Full audit trail. Never pre-checked.</div>
+        <div class="pain-install">
+          <span>pnpm add @varshylinc/onboarding-consent-engine</span>
+          <button class="copy-btn" onclick="copy(this,'pnpm add @varshylinc/onboarding-consent-engine')">copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pain-card-wrap">
+      <div class="pain-card">
+        <div class="pain-num">04</div>
+        <div class="pain-pkg">@varshylinc/notifications</div>
+        <h3 class="pain-title">12% push delivery. Cause: three years of dead tokens.</h3>
+        <p class="pain-card-story pain-story">
+          Every app accumulates dead tokens — devices where the app was uninstalled. Push delivery drops over time as the dead-to-live ratio grows. <strong>Firebase reports back which tokens are dead after each send.</strong> Most implementations ignore this. This package auto-revokes them.
+        </p>
+        <div class="pain-resolution">✓ Auto-revocation. Broadcast to segments. BroadcastComposer UI.</div>
+        <div class="pain-install">
+          <span>pnpm add @varshylinc/notifications</span>
+          <button class="copy-btn" onclick="copy(this,'pnpm add @varshylinc/notifications')">copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pain-card-wrap">
+      <div class="pain-card">
+        <div class="pain-num">05</div>
+        <div class="pain-pkg">@varshylinc/capacitor-build-verify</div>
+        <h3 class="pain-title">The build that passed. The app that broke.</h3>
+        <p class="pain-card-story pain-story">
+          <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--off);padding:1px 5px;border-radius:3px;">pnpm build</code> and <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--off);padding:1px 5px;border-radius:3px;">pnpm build:ios</code> both succeed. Only one produces the correct static export Capacitor needs. <strong>This mistake has cost days of debugging on real launches.</strong> This package catches it before submission.
+        </p>
+        <div class="pain-resolution">✓ Build command, bundle ID, entitlements — all verified.</div>
+        <div class="pain-install">
+          <span>pnpm add @varshylinc/capacitor-build-verify</span>
+          <button class="copy-btn" onclick="copy(this,'pnpm add @varshylinc/capacitor-build-verify')">copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pain-card-wrap">
+      <div class="pain-card">
+        <div class="pain-num">06</div>
+        <div class="pain-pkg">@varshylinc/soren-screen</div>
+        <h3 class="pain-title">The AI assistant that took four weeks to build correctly</h3>
+        <p class="pain-card-story pain-story">
+          Voice input. Animated orb. Q&A engine. Identity persistence. Portfolio PDF generation. Each piece is a week of work. <strong>This package collapses all of it to two files.</strong> 200 Q&A pairs included. pgvector semantic search. Real PDF via pdf-lib.
+        </p>
+        <div class="pain-resolution">✓ Voice, Q&A, real PDFs, portfolio builder. Two files to integrate.</div>
+        <div class="pain-install">
+          <span>pnpm add @varshylinc/soren-screen</span>
+          <button class="copy-btn" onclick="copy(this,'pnpm add @varshylinc/soren-screen')">copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pain-card-wrap">
+      <div class="pain-card wide">
+        <div class="pain-num">07–09</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <div class="pain-pkg">@varshylinc/team-management</div>
+          <div class="pain-pkg">@varshylinc/cloud-storage-picker</div>
+          <div class="pain-pkg">@varshylinc/ui-inputs</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;">
+          <div>
+            <h3 class="pain-title" style="font-size:18px;">The invite that never arrived.</h3>
+            <p class="pain-story" style="font-size:14px;">Invite flows involve token generation, expiry, existing users, role assignment, and declined invites. <strong>Getting one wrong breaks signups for every new team member.</strong></p>
+          </div>
+          <div>
+            <h3 class="pain-title" style="font-size:18px;">The file nobody could attach.</h3>
+            <p class="pain-story" style="font-size:14px;">Files live in seven different clouds. <strong>One component. One CloudFile object. All providers.</strong> Files over 25MB auto-convert to linked.</p>
+          </div>
+          <div>
+            <h3 class="pain-title" style="font-size:18px;">The email autocorrect nobody caught.</h3>
+            <p class="pain-story" style="font-size:14px;">Email inputs without <code style="font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--off);padding:1px 4px;border-radius:3px;">autocorrect="off"</code> silently corrupt email addresses on iOS. <strong>Users blame the app.</strong></p>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
+          <div class="pain-install" style="flex:1;">
+            <span>pnpm add @varshylinc/team-management</span>
+            <button class="copy-btn" onclick="copy(this,'pnpm add @varshylinc/team-management')">copy</button>
+          </div>
+          <div class="pain-install" style="flex:1;">
+            <span>pnpm add @varshylinc/cloud-storage-picker</span>
+            <button class="copy-btn" onclick="copy(this,'pnpm add @varshylinc/cloud-storage-picker')">copy</button>
+          </div>
+          <div class="pain-install" style="flex:1;">
+            <span>pnpm add @varshylinc/ui-inputs</span>
+            <button class="copy-btn" onclick="copy(this,'pnpm add @varshylinc/ui-inputs')">copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HEALTH DASHBOARD -->
+<section class="mockup-section" id="health">
+  <div class="mockup-inner">
+    <div class="mockup-text">
+      <div class="section-eyebrow">Trust</div>
+      <h2 class="mockup-headline">
+        Every package verified live.<br>
+        <span class="green">Right now.</span>
+      </h2>
+      <p class="mockup-body">
+        Trust is earned, not claimed. Every package in the Varshyl Toolkit is monitored by a live automated health dashboard that runs 23 checks in real time. If something breaks, it shows here first — before any marketing push or announcement.
+      </p>
+      <div class="mockup-stats">
+        <div>
+          <div class="m-stat-num">19</div>
+          <div class="m-stat-label">automated checks</div>
+        </div>
+        <div>
+          <div class="m-stat-num">4</div>
+          <div class="m-stat-label">manual (device only)</div>
+        </div>
+        <div>
+          <div class="m-stat-num">9</div>
+          <div class="m-stat-label">packages monitored</div>
+        </div>
+      </div>
+      <a href="https://toolkit-demo-host-production.up.railway.app/health" target="_blank" class="btn-navy">
+        Open live dashboard →
+      </a>
+    </div>
+
+    <!-- 3D browser mockup -->
+    <div class="browser-3d">
+      <div class="browser-bar">
+        <div class="browser-dot" style="background:#EF4444;"></div>
+        <div class="browser-dot" style="background:#F59E0B;margin-left:4px;"></div>
+        <div class="browser-dot" style="background:#10B981;margin-left:4px;"></div>
+        <div class="browser-url">toolkit-demo-host-production.up.railway.app/health</div>
+      </div>
+      <div class="browser-body">
+        <div class="hd-title">Varshyl Toolkit — Health Dashboard</div>
+        <div class="hd-sub">9 packages · 23 checks · @varshylinc</div>
+
+        <div class="hd-row" style="animation-delay:0.1s">
+          <div class="hd-icon icon-pass">✓</div>
+          <div class="hd-label">auth-social: VERSION export</div>
+          <div class="hd-time">0ms</div>
+        </div>
+        <div class="hd-row" style="animation-delay:0.2s">
+          <div class="hd-icon icon-pass">✓</div>
+          <div class="hd-label">auth-social: configureSocialAuth</div>
+          <div class="hd-time">0ms</div>
+        </div>
+        <div class="hd-row" style="animation-delay:0.3s">
+          <div class="hd-icon icon-pass">✓</div>
+          <div class="hd-label">mobile-payments: hasGrantedAccess</div>
+          <div class="hd-time">0ms</div>
+        </div>
+        <div class="hd-row" style="animation-delay:0.4s">
+          <div class="hd-icon icon-pass">✓</div>
+          <div class="hd-label">soren-screen: Q&A engine — 3 match tests</div>
+          <div class="hd-time">182ms</div>
+        </div>
+        <div class="hd-row" style="animation-delay:0.5s">
+          <div class="hd-icon icon-pass">✓</div>
+          <div class="hd-label">cloud-storage-picker: URL detection</div>
+          <div class="hd-time">0ms</div>
+        </div>
+        <div class="hd-row" style="animation-delay:0.6s">
+          <div class="hd-icon icon-pass">✓</div>
+          <div class="hd-label">ui-inputs: all 5 components present</div>
+          <div class="hd-time">0ms</div>
+        </div>
+        <div class="hd-row" style="animation-delay:0.7s">
+          <div class="hd-icon icon-skip">⚠</div>
+          <div class="hd-label">Apple Sign In (manual — device)</div>
+          <div class="hd-time">skip</div>
+        </div>
+        <div class="hd-progress">
+          <div class="prog-bar"><div class="prog-fill"></div></div>
+          <div class="prog-label">19/23 passing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL ORDER -->
+<section class="order-section" id="start">
+  <div class="section-eyebrow">Getting started</div>
+  <h2 class="order-headline">Build in this order. Each one enables the next.</h2>
+
+  <div class="order-grid">
+    <div class="order-card">
+      <div class="order-num">01</div>
+      <div class="order-pkg">auth-social</div>
+      <div class="order-desc">Get users in. Apple Sign In, Google Sign In, sign up form, browser autofill. The foundation every app needs first.</div>
+    </div>
+    <div class="order-card">
+      <div class="order-num">02</div>
+      <div class="order-pkg">onboarding-consent-engine</div>
+      <div class="order-desc">Legal consent at sign up. GDPR and CCPA compliant. Required before collecting any user data.</div>
+    </div>
+    <div class="order-card">
+      <div class="order-num">03</div>
+      <div class="order-pkg">ui-inputs</div>
+      <div class="order-desc">Mobile-optimized form inputs. Correct autocomplete attributes. Password managers work. Email autocorrect disabled.</div>
+    </div>
+    <div class="order-card">
+      <div class="order-num">04</div>
+      <div class="order-pkg">team-management</div>
+      <div class="order-desc">When your app serves organizations. Orgs, roles, invites, seat limits. Add when users need to invite colleagues.</div>
+    </div>
+    <div class="order-card">
+      <div class="order-num">05</div>
+      <div class="order-pkg">mobile-payments</div>
+      <div class="order-desc">Compliant paywall, grants for beta testers, promo codes. Add before your App Store submission.</div>
+    </div>
+    <div class="order-card">
+      <div class="order-num">06</div>
+      <div class="order-pkg">notifications</div>
+      <div class="order-desc">Push notifications, broadcast, token lifecycle. Add after your core product loop is working.</div>
+    </div>
+    <div class="order-card">
+      <div class="order-num">07</div>
+      <div class="order-pkg">soren-screen</div>
+      <div class="order-desc">Complete AI assistant screen. Voice input, Q&A, portfolio PDF. Bring your own knowledge base for any industry.</div>
+    </div>
+    <div class="order-card">
+      <div class="order-num">08</div>
+      <div class="order-pkg">cloud-storage-picker</div>
+      <div class="order-desc">Files from anywhere — Drive, Dropbox, OneDrive, iCloud, device, or a pasted link. One unified component.</div>
+    </div>
+    <div class="order-card">
+      <div class="order-num">09</div>
+      <div class="order-pkg">capacitor-build-verify</div>
+      <div class="order-desc">Run before every App Store or Play Store submission. Catches the configuration mistakes that cost review cycles.</div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="video-section" id="lessons">
+  <div class="section-eyebrow">Lessons</div>
+  <div class="video-header">
+    <h2 class="video-headline">The videos AI<br>never told you to make.</h2>
+  </div>
+
+  <div class="video-grid">
+    <div class="video-card big">
+      <div class="video-thumb">
+        <div class="video-thumb-inner thumb-navy"></div>
+        <div class="thumb-content">
+          <div class="play-btn"></div>
+          <div class="thumb-tag">Hero · 30 seconds</div>
+          <div class="thumb-title">AI Built My App in 2 Weeks.<br>Shipping Took 9 Months.</div>
+          <div class="thumb-sub">The honest timeline. The build was fast. Everything else was not.</div>
+        </div>
+        <div class="video-dur">0:30</div>
+      </div>
+      <div class="video-info">
+        <div class="video-tag">Hero · LinkedIn · X</div>
+        <div class="video-title">AI Built My App in 2 Weeks. Shipping Took 9 Months.</div>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-thumb">
+        <div class="video-thumb-inner thumb-indigo"></div>
+        <div class="thumb-content" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(255,255,255,0.8);text-align:left;line-height:2.2;">
+          1. Apple Sign In /<br>2. Subscription compliance /<br>3. GDPR /<br>4. Team permissions /<br>5. Mobile deployment
+        </div>
+        <div class="video-dur">0:25</div>
+      </div>
+      <div class="video-info">
+        <div class="video-tag">Series</div>
+        <div class="video-title">5 Things AI Didn't Warn Me About</div>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-thumb">
+        <div class="video-thumb-inner thumb-orange"></div>
+        <div class="thumb-content">
+          <div class="play-btn"></div>
+          <div class="thumb-title" style="font-size:18px;">The $0 Bug That Cost Me 3 Days</div>
+        </div>
+        <div class="video-dur">2:00</div>
+      </div>
+      <div class="video-info">
+        <div class="video-tag">Story</div>
+        <div class="video-title">The $0 Bug That Cost Me 3 Days</div>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-thumb">
+        <div class="video-thumb-inner thumb-green"></div>
+        <div class="thumb-content">
+          <div style="font-size:28px;margin-bottom:8px;">🎙️</div>
+          <div class="thumb-title" style="font-size:16px;">"What almost stopped you from shipping?"</div>
+        </div>
+        <div class="video-dur">Series</div>
+      </div>
+      <div class="video-info">
+        <div class="video-tag">Interview Series</div>
+        <div class="video-title">Builder Interviews — Recurring Series</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder-section">
+  <div class="section-eyebrow">Built by</div>
+  <div class="founder-inner">
+    <!-- 3D card -->
+    <div class="founder-card-3d">
+      <div class="founder-avatar">👷</div>
+      <div class="founder-name">Vagish Kapila</div>
+      <div class="founder-title">Founder & CEO · Varshyl Inc. · Pleasanton, CA</div>
+      <div class="founder-tags">
+        <span class="founder-tag">Construction</span>
+        <span class="founder-tag">AI Products</span>
+        <span class="founder-tag">Open Source</span>
+      </div>
+      <div class="founder-links">
+        <a href="https://vagishkapila.com" target="_blank" class="founder-link-item">
+          <span class="founder-link-icon">↗</span> vagishkapila.com
+        </a>
+        <a href="https://github.com/VagishKapila" target="_blank" class="founder-link-item">
+          <span class="founder-link-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </span>
+          github.com/VagishKapila
+        </a>
+        <a href="https://linkedin.com/in/vagishkapila" target="_blank" class="founder-link-item">
+          <span class="founder-link-icon">in</span> LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <div class="founder-text">
+      <h3 class="founder-story">
+        Construction contractor. Self-taught engineer. <span class="orange">Nine months building an AI app in an industry he knew from the inside.</span>
+      </h3>
+      <div class="founder-body">
+        <p>Vagish Kapila owns a construction company and built JobSite Intel AI — an app that lets contractors capture daily field logs with their voice and photos, then uses AI to generate professional PDF reports automatically. It is live on the App Store and Google Play today.</p>
+        <p>Getting there meant two Apple rejections, an OAuth bug that locked out every iPad user, a RevenueCat integration that took three attempts, and a GDPR consent system built from scratch. Once it was all working, he packaged the lessons. Not because it was easy, but because nobody should spend nine months learning what he learned.</p>
+        <p>The Varshyl Toolkit is the operating manual for the final 20% of software development that nobody explains when you're building with AI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="nl-section">
+  <div class="nl-inner">
+    <div>
+      <div class="nl-head">Get the lessons before you need them.</div>
+      <div class="nl-sub">New packages, real failure stories, and builder interviews. No fluff.</div>
+    </div>
+    <form class="nl-form" onsubmit="return false;">
+      <input type="email" class="nl-input" placeholder="your@email.com">
+      <button class="nl-btn">Subscribe →</button>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="nav-logo" style="font-size:18px;">
+      <div class="nav-logo-mark">V</div>
+      Varshyl Toolkit
+    </div>
+    <div class="f-brand-desc">
+      The Last Mile to Ship with AI. 9 production-tested packages. Apache-2.0. Free forever. Built by Vagish Kapila.
+    </div>
+    <div class="f-social">
+      <a href="https://github.com/VagishKapila/varshyl-toolkit" target="_blank" class="f-soc-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+      <a href="https://npmjs.com/org/varshylinc" target="_blank" class="f-soc-link" style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;">npm</a>
+      <a href="https://vagishkapila.com" target="_blank" class="f-soc-link">↗</a>
+    </div>
+  </div>
+  <div>
+    <div class="f-col-label">Packages</div>
+    <div class="f-links">
+      <a href="#" class="f-link">auth-social</a>
+      <a href="#" class="f-link">mobile-payments</a>
+      <a href="#" class="f-link">onboarding-consent-engine</a>
+      <a href="#" class="f-link">team-management</a>
+      <a href="#" class="f-link">notifications</a>
+    </div>
+  </div>
+  <div>
+    <div class="f-col-label">More Packages</div>
+    <div class="f-links">
+      <a href="#" class="f-link">soren-screen</a>
+      <a href="#" class="f-link">cloud-storage-picker</a>
+      <a href="#" class="f-link">capacitor-build-verify</a>
+      <a href="#" class="f-link">ui-inputs</a>
+    </div>
+  </div>
+  <div>
+    <div class="f-col-label">Links</div>
+    <div class="f-links">
+      <a href="https://github.com/VagishKapila/varshyl-toolkit" target="_blank" class="f-link">GitHub</a>
+      <a href="https://npmjs.com/org/varshylinc" target="_blank" class="f-link">npm</a>
+      <a href="https://toolkit-demo-host-production.up.railway.app/health" target="_blank" class="f-link">Health Dashboard</a>
+      <a href="https://vagishkapila.com" target="_blank" class="f-link">vagishkapila.com</a>
+    </div>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2026 Varshyl Inc. Apache-2.0. Built by <a href="https://vagishkapila.com" target="_blank">Vagish Kapila</a> · Pleasanton, CA</span>
+  <span style="display:flex;align-items:center;gap:8px;"><span style="width:8px;height:8px;background:var(--green);border-radius:50%;display:inline-block;"></span>All systems operational</span>
+</div>
+
+<script>
+function copy(btn, text) {
+  navigator.clipboard?.writeText(text).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = '✓ copied';
+    btn.style.color = '#059669';
+    setTimeout(() => { btn.textContent = orig; btn.style.color = ''; }, 2000);
+  });
+}
+
+// Scroll reveal
+const reveal = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = e.target.dataset.from || 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.pain-card, .order-card, .video-card').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = `opacity 0.5s ease ${i * 0.05}s, transform 0.5s ease ${i * 0.05}s, box-shadow 0.3s ease`;
+  reveal.observe(el);
+});
+
+// 3D tilt on mouse move for hero scene
+const scene = document.querySelector('.hero-3d-scene');
+if (scene) {
+  document.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 6;
+    const y = (e.clientY / window.innerHeight - 0.5) * 4;
+    scene.style.transform = `translateY(-50%) rotateY(${x}deg) rotateX(${-y}deg)`;
+  });
+}
+</script>
+</body>
+</html>
