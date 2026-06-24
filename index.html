@@ -923,6 +923,162 @@ footer {
 .footer-bottom a { color: var(--sub); text-decoration: none; }
 .footer-bottom a:hover { color: var(--indigo); }
 
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(13,27,64,0.6);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: white;
+  border-radius: 24px;
+  width: 100%; max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 60px 120px rgba(13,27,64,0.25), 0 20px 40px rgba(0,0,0,0.1);
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.3s ease;
+  position: relative;
+}
+.modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+.modal-header {
+  padding: 32px 40px 24px;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; background: white;
+  border-radius: 24px 24px 0 0;
+  z-index: 2;
+}
+.modal-close {
+  position: absolute; top: 20px; right: 20px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--off); border: 1px solid var(--border);
+  cursor: pointer; font-size: 16px; color: var(--sub);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.modal-close:hover { background: var(--border); color: var(--navy); }
+
+.modal-pkg-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 600;
+  color: var(--indigo);
+  background: rgba(79,70,229,0.07);
+  padding: 4px 12px; border-radius: 6px;
+  display: inline-block; margin-bottom: 12px;
+}
+.modal-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 28px; font-weight: 800;
+  color: var(--navy); line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.modal-body { padding: 32px 40px 40px; }
+
+.modal-section { margin-bottom: 32px; }
+.modal-section-label {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--indigo); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.modal-section-label::before { content: ''; width: 20px; height: 2px; background: var(--indigo); border-radius: 1px; }
+
+.modal-story {
+  font-size: 16px; color: var(--body); line-height: 1.85;
+}
+.modal-story strong { color: var(--navy); font-weight: 600; }
+.modal-story p + p { margin-top: 16px; }
+.modal-story code {
+  font-family: 'JetBrains Mono', monospace; font-size: 13px;
+  background: var(--off); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 4px; color: var(--indigo);
+}
+
+.modal-what-list {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-top: 16px;
+}
+.modal-what-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 16px;
+  background: var(--off);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 14px; color: var(--body); line-height: 1.5;
+}
+.modal-what-icon {
+  width: 24px; height: 24px; border-radius: 6px;
+  background: rgba(79,70,229,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; flex-shrink: 0; margin-top: 1px;
+}
+.modal-what-text strong { display: block; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+
+.modal-resolution {
+  padding: 16px 20px;
+  background: rgba(16,185,129,0.07);
+  border: 1px solid rgba(16,185,129,0.2);
+  border-radius: 12px;
+  border-left: 3px solid var(--green);
+  font-size: 15px; color: #065f46; line-height: 1.6;
+}
+
+.modal-install-block {
+  background: var(--navy);
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
+}
+.modal-install-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px; color: #A5B4FC;
+}
+.modal-install-code span { color: rgba(255,255,255,0.4); }
+.modal-copy-btn {
+  background: rgba(79,70,229,0.3);
+  border: 1px solid rgba(79,70,229,0.5);
+  color: #A5B4FC;
+  padding: 8px 16px; border-radius: 8px;
+  font-family: 'JetBrains Mono', monospace; font-size: 12px;
+  cursor: pointer; transition: all 0.15s; flex-shrink: 0;
+}
+.modal-copy-btn:hover { background: rgba(79,70,229,0.5); color: white; }
+
+.modal-footer-actions {
+  display: flex; gap: 12px; margin-top: 24px;
+}
+.modal-btn-primary {
+  background: var(--navy); color: white;
+  padding: 12px 24px; border-radius: 10px;
+  font-weight: 600; font-size: 14px;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.2s;
+}
+.modal-btn-primary:hover { background: var(--indigo); transform: translateY(-1px); }
+.modal-btn-ghost {
+  border: 1.5px solid var(--border); color: var(--body);
+  padding: 12px 24px; border-radius: 10px;
+  font-size: 14px; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.2s;
+}
+.modal-btn-ghost:hover { border-color: var(--indigo); color: var(--indigo); }
+
+/* make cards show pointer */
+.pain-card { cursor: pointer; }
+.order-card { cursor: pointer; }
+.f-link { cursor: pointer; }
+
 /* ── RESPONSIVE ── */
 @media (max-width: 1024px) {
   .hero-3d-scene { display: none; }
@@ -1565,7 +1721,352 @@ footer {
   <span style="display:flex;align-items:center;gap:8px;"><span style="width:8px;height:8px;background:var(--green);border-radius:50%;display:inline-block;"></span>All systems operational</span>
 </div>
 
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBg(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-pkg-tag" id="modalPkg"></div>
+      <div class="modal-title" id="modalTitle"></div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
 <script>
+// ── PACKAGE DATA ──
+const PACKAGES = {
+  'auth-social': {
+    pkg: '@varshylinc/auth-social · v0.6.1',
+    title: 'The iPad that locked out every user',
+    story: `<p>Apple Sign In was working perfectly on iPhone. The login flow was clean. Users were authenticating without issues. Then the App Store review team tested on an iPad Air — and every single sign-in failed, silently, with no error message.</p>
+
+<p>The bug took two days to find. The fix was two lines of configuration. Here is what was happening: when a user signs in with Apple on an iPhone, Apple sends a JWT token with your <strong>iOS bundle ID</strong> as the audience. But when that same user signs in on an iPad — or on the web — Apple sends a JWT with your <strong>web Services ID</strong> as the audience. Most server-side implementations only accept one of these. The other one fails verification. The user sees nothing. The developer sees a 401 and no useful error.</p>
+
+<p>This is not a rare edge case. It affects every Capacitor app that uses Apple Sign In without explicitly configuring dual-audience verification. It affects every iPad user. And because the failure is silent — no error shown to the user — it is nearly impossible to diagnose without knowing what to look for.</p>
+
+<p>This package verifies both audience values simultaneously. You pass both your bundle ID and your Services ID as an array. The package accepts tokens from either. One config object. The problem is gone permanently.</p>
+
+<p>The package also includes <strong>SignUpForm</strong>, <strong>SignInForm</strong>, and <strong>GoogleSignInButton</strong> — complete React components with proper autocomplete attributes so browsers and password managers fill them correctly. And a <code>useAuthForm</code> hook for building custom auth UI.</p>`,
+    what: [
+      { icon: '🔐', title: 'Dual-audience Apple Sign In', desc: 'Accepts both iOS bundle ID and web Services ID simultaneously. Fixes the silent iPad authentication failure.' },
+      { icon: '🌐', title: 'Google Sign In verification', desc: 'Server-side JWT verification for Google tokens. Accepts both iOS and web client IDs.' },
+      { icon: '📝', title: 'SignUpForm', desc: 'Email, password, confirm password, terms checkbox (never pre-checked — GDPR requirement). Correct autocomplete attributes for password managers.' },
+      { icon: '🔑', title: 'SignInForm', desc: 'Email and password with show/hide toggle. Browser fills saved passwords correctly.' },
+      { icon: '🔵', title: 'GoogleSignInButton', desc: 'When googleClientId is not configured, shows a built-in step-by-step setup guide. Your credentials stay private. Varshyl never sees them.' },
+    ],
+    resolution: '✓ One config object. Both iPhone and iPad. Both Apple and Google. Works in Capacitor, Next.js, and Express.',
+    install: 'pnpm add @varshylinc/auth-social',
+    npm: 'https://npmjs.com/package/@varshylinc/auth-social',
+    github: 'https://github.com/VagishKapila/varshyl-toolkit/tree/main/packages/auth-social',
+  },
+  'mobile-payments': {
+    pkg: '@varshylinc/mobile-payments · v0.5.1',
+    title: 'Rejected for missing seven words',
+    story: `<p>The subscription screen looked great. It had the product name, the price, the free trial period, a prominent subscribe button, and a clean layout. The App Store rejected it anyway.</p>
+
+<p>The rejection reason was Apple Guideline 3.1.1. The exact phrase <strong>"Payment will be charged to your Apple ID account at confirmation of purchase"</strong> was missing from the paywall. Seven words — or rather, the absence of them — stopped the launch.</p>
+
+<p>Apple has specific legal text requirements for every subscription paywall. The auto-renewal disclosure must appear and must use exact language. The restore purchases button must be present. The subscription period and price must be displayed clearly. Apps get rejected for missing any of these. The requirements are documented in Apple's review guidelines, but they are spread across multiple sections and easy to miss.</p>
+
+<p>This package includes a <code>PaywallScreen</code> component with every required disclosure built in. Drop it in, pass your price and trial period, and the compliance text is handled automatically. You cannot forget it because it is not optional — it is part of the component.</p>
+
+<p>Beyond the paywall, the package includes a complete <strong>grants system</strong> for giving free access to specific users — permanently or for a set number of days. Perfect for beta testers, key customers, founding members, and friends. Generate promo codes users can redeem themselves. Manage everything through a drop-in <code>GrantsAdmin</code> component.</p>`,
+    what: [
+      { icon: '💳', title: 'PaywallScreen', desc: 'Apple 3.1.1 and Google Play compliant paywall. All required legal text built in automatically.' },
+      { icon: '🎁', title: 'Grants system', desc: 'grantAccess(), revokeAccess(), listGrants(). Give permanent or time-limited free access to anyone, bypassing RevenueCat entirely.' },
+      { icon: '🎟️', title: 'Promo codes', desc: 'createPromoCode(), redeemPromoCode(). Users can self-redeem. Set max uses, expiry, and duration.' },
+      { icon: '⚙️', title: 'GrantsAdmin', desc: 'Drop-in React admin panel. Manage all grants and promo codes in two lines of code.' },
+      { icon: '🔌', title: 'Express router', desc: 'Mount the grants API behind your own admin auth. All HTTP endpoints included.' },
+    ],
+    resolution: '✓ App Store compliant on first submission. Grants + promo codes for your best customers. Zero RevenueCat dependency for granted users.',
+    install: 'pnpm add @varshylinc/mobile-payments',
+    npm: 'https://npmjs.com/package/@varshylinc/mobile-payments',
+    github: 'https://github.com/VagishKapila/varshyl-toolkit/tree/main/packages/mobile-payments',
+  },
+  'onboarding-consent-engine': {
+    pkg: '@varshylinc/onboarding-consent-engine · v0.4.0',
+    title: 'The boolean that cannot win a court case',
+    story: `<p>Most apps that implement consent store it as a boolean: <code>agreedToTerms: true</code>. This feels sufficient. It is not.</p>
+
+<p>GDPR Article 7 requires that the controller be able to demonstrate that the data subject has consented to the processing of their personal data. That means you need to prove: what exact text they agreed to, which version of that text, when they agreed, and where they were when they agreed. A boolean value in a database proves none of these things.</p>
+
+<p>There is a second failure mode that is even more common: pre-checked consent checkboxes. Developers often pre-check the terms agreement box to reduce friction at signup. Under GDPR, this is explicitly illegal. Consent must be an active, affirmative action. The user must tick the box themselves. A box that is already checked when the page loads is not valid consent.</p>
+
+<p>This package records consent correctly — the exact version of the terms text, a timestamp, and the user's IP address — and the terms checkbox is never pre-checked. Ever. It also handles the AI data training consent separately, because processing data for AI model improvement requires a distinct, granular consent separate from the general terms. When your terms change and you bump the version, users who consented to v1.0.0 can be prompted to re-consent to v1.1.0 automatically.</p>`,
+    what: [
+      { icon: '📜', title: 'Versioned consent recording', desc: 'recordSignupConsents() stores which version of your terms the user agreed to, when, and from which IP address.' },
+      { icon: '🔍', title: 'Consent checking', desc: 'hasUserConsented() returns true or false for a given user, consent key, product, and version. Call before any data processing.' },
+      { icon: '🔄', title: 'Re-consent on version change', desc: 'When you update your terms, users who agreed to the old version are automatically prompted to re-consent.' },
+      { icon: '🤖', title: 'AI training consent', desc: 'Separate consent gate for AI data processing — required by GDPR for this specific use case.' },
+      { icon: '⚖️', title: 'GDPR + CCPA patterns', desc: 'Consent checkboxes are NEVER pre-checked. All consent is explicit, affirmative, and auditable.' },
+    ],
+    resolution: '✓ Legally defensible consent records. GDPR Article 7 compliant. Never pre-checked. Full audit trail per user per version.',
+    install: 'pnpm add @varshylinc/onboarding-consent-engine',
+    npm: 'https://npmjs.com/package/@varshylinc/onboarding-consent-engine',
+    github: 'https://github.com/VagishKapila/varshyl-toolkit/tree/main/packages/onboarding-consent-engine',
+  },
+  'team-management': {
+    pkg: '@varshylinc/team-management · v0.4.0',
+    title: 'The invite that never arrived — and the six edge cases nobody planned for',
+    story: `<p>Building team invites sounds like a weekend task. It is not. The visible part — sending an email with a link — takes an afternoon. The invisible part takes weeks to get right.</p>
+
+<p>What happens when the invited user already has an account? The invite should log them in and add them to the team, not prompt them to create a duplicate account. What happens when the invite token expires? There needs to be a way to resend it. What happens when the token is clicked twice? It should only work once. What happens when the invitee declines? The inviter should be able to see that. What happens when someone invites an email that does not exist? The email should fail gracefully without leaking information. What happens when an organization reaches its seat limit?</p>
+
+<p>Each of these edge cases is a week of work to implement correctly and a support ticket waiting to happen if implemented incorrectly. Getting even one of them wrong breaks the signup funnel for every new team member who hits that case.</p>
+
+<p>This package ships the correct implementation of all of them. Organizations, roles (owner, admin, member), invite flows with 48-hour expiring tokens, seat limit enforcement, and graceful handling of every edge case.</p>`,
+    what: [
+      { icon: '🏢', title: 'Organization management', desc: 'Create organizations, add and remove members, transfer ownership between users.' },
+      { icon: '👤', title: 'Role-based access', desc: 'Owner, admin, and member roles with clear permission boundaries. Extendable for custom roles.' },
+      { icon: '✉️', title: 'Invite flows', desc: 'Email invites with cryptographic tokens. 48-hour expiry. Handles existing users, new users, and duplicate invites.' },
+      { icon: '🪑', title: 'Seat limit enforcement', desc: 'Enforce maximum member count based on subscription tier. Integrates with mobile-payments for seat billing.' },
+      { icon: '🔐', title: 'All edge cases handled', desc: 'Double-click token protection, already-existing users, expired invites, declined invites — all handled correctly.' },
+    ],
+    resolution: '✓ Every invite edge case handled. Orgs, roles, seat limits, expiring tokens. Works with mobile-payments for seat-based billing.',
+    install: 'pnpm add @varshylinc/team-management',
+    npm: 'https://npmjs.com/package/@varshylinc/team-management',
+    github: 'https://github.com/VagishKapila/varshyl-toolkit/tree/main/packages/team-management',
+  },
+  'notifications': {
+    pkg: '@varshylinc/notifications · v0.1.0',
+    title: '12% push delivery. The cause: three years of dead tokens.',
+    story: `<p>A push notification product that was shipping notifications to users noticed something in its analytics: delivery rates were falling. Six months earlier, 85% of notifications were delivered. Now it was 12%. Nothing in the codebase had changed.</p>
+
+<p>The cause was dead token accumulation. Every time a user uninstalls an app, their Firebase device token becomes invalid. Firebase knows this — it returns an error code for each invalid token after a send attempt. But if the system does not listen for and act on those error codes, the dead tokens stay in the database. Over time, as the app ages and users churn, the ratio of dead tokens to live tokens grows. Push delivery rates fall in proportion.</p>
+
+<p>The fix is automatic dead token revocation: after every push send, check Firebase's response for each token, identify which ones returned the "token not registered" error code, and mark those tokens as revoked in your database. Remove them from future sends. This keeps your active token list clean and delivery rates high.</p>
+
+<p>This package handles the complete push notification lifecycle — token registration on login, sending to individual users or segments, auto-revoking dead tokens on every send, and a broadcast interface for announcements. The <code>BroadcastComposer</code> component requires typing "SEND" before broadcasting to all users as a safety rail against accidents.</p>`,
+    what: [
+      { icon: '📱', title: 'Device token registry', desc: 'registerDeviceToken() on login. revokeDeviceToken() on logout. Tracks platform (iOS, Android, web) and last-seen date.' },
+      { icon: '📤', title: 'Single user push', desc: 'sendPush() sends a notification to one user across all their registered devices simultaneously.' },
+      { icon: '📢', title: 'Segment broadcast', desc: 'sendPushToSegment() sends to a list of tokens or all users. Returns delivery report with sent, failed, and dead token counts.' },
+      { icon: '♻️', title: 'Auto-revocation', desc: 'Dead tokens are automatically removed after every send. Delivery rates stay high as the app ages.' },
+      { icon: '🖥️', title: 'BroadcastComposer', desc: 'Drop-in React admin component for sending announcements. Requires typing SEND to confirm all-user broadcasts.' },
+    ],
+    resolution: '✓ Auto-revocation keeps delivery rates high. BroadcastComposer for announcements. Firebase Admin isolated to server — never in client bundle.',
+    install: 'pnpm add @varshylinc/notifications',
+    npm: 'https://npmjs.com/package/@varshylinc/notifications',
+    github: 'https://github.com/VagishKapila/varshyl-toolkit/tree/main/packages/notifications',
+  },
+  'capacitor-build-verify': {
+    pkg: '@varshylinc/capacitor-build-verify · v0.2.0',
+    title: 'The build that passed. The app that broke in ways that took days to diagnose.',
+    story: `<p>The Capacitor build finished without errors. The output directory had files in it. The developer submitted to the App Store. The app was approved and shipped. Users downloaded it. The app opened but behaved strangely — features that worked perfectly in development were broken in production, and there was no obvious reason why.</p>
+
+<p>The cause was the build command. <code>pnpm build</code> runs the Next.js build and produces server-side rendering output in the <code>.next/</code> directory. <code>pnpm build:ios</code> runs a different sequence: it builds the static export, copies it to the <code>out/</code> directory, runs <code>cap sync ios</code>, and verifies the bundle. Capacitor needs the static export — the <code>out/</code> directory. It cannot use the SSR output from <code>.next/</code>.</p>
+
+<p>Both commands succeed. Both produce output. Only one produces the output that Capacitor needs. There is no error message that tells you when you have used the wrong one — the build passes, the app installs, and the failures are subtle and environment-dependent.</p>
+
+<p>This is not a rare mistake. It has cost days of debugging on multiple real product launches. This package makes it impossible by verifying the correct command was used before you get anywhere near submission. It also checks bundle ID consistency, entitlements configuration, and Android version code increments.</p>`,
+    what: [
+      { icon: '⚡', title: 'Build command verification', desc: 'Confirms pnpm build:ios or build:android was used, not pnpm build alone. Catches the most common Capacitor mistake.' },
+      { icon: '🆔', title: 'Bundle ID consistency', desc: 'Verifies bundle ID matches across capacitor.config.ts, Info.plist, and App Store Connect.' },
+      { icon: '📋', title: 'Entitlements validation', desc: 'Confirms entitlements file is present and correctly configured for Sign In with Apple and other capabilities.' },
+      { icon: '🔢', title: 'Android version code', desc: 'Verifies versionCode was incremented before Play Store submission. Prevents duplicate version rejections.' },
+      { icon: '🔄', title: 'Cap sync verification', desc: 'Confirms cap sync ran after the build, so native projects have the latest web assets.' },
+    ],
+    resolution: '✓ Run before every App Store or Play Store submission. Catches the configuration mistakes that cost review cycles and debugging days.',
+    install: 'pnpm add @varshylinc/capacitor-build-verify',
+    npm: 'https://npmjs.com/package/@varshylinc/capacitor-build-verify',
+    github: 'https://github.com/VagishKapila/varshyl-toolkit/tree/main/packages/capacitor-build-verify',
+  },
+  'soren-screen': {
+    pkg: '@varshylinc/soren-screen · v0.2.1',
+    title: 'The AI assistant that took four weeks to build correctly — now takes two files',
+    story: `<p>When you are building an AI product, the AI assistant screen feels like it should be the easy part. You already have the AI. You just need to put a chat interface on it. In practice, it is several weeks of work.</p>
+
+<p>The animated greeting orb with the breathing glow effect is a day. The voice input that works correctly on mobile — capturing interim transcripts, auto-submitting after silence, gracefully handling microphone permissions — is three days. The Q&A engine that correctly identifies when a question is out of scope versus when it just cannot find a good match is another day. The portfolio PDF builder that calls an AI model to write a professional summary and then renders it into a proper PDF document with headers, stats, and skills sections is a week. The identity persistence so the user's name and title are remembered across sessions is an afternoon.</p>
+
+<p>This package is all of that. One component, one config object, two files to integrate. The greeting, identity setup, action cards, voice input, Q&A chat, and portfolio builder are all included. JobSite Intel AI's complete Q&A knowledge base — 200 construction-specific questions and answers — ships with the package and can be swapped for any industry's knowledge base.</p>
+
+<p>The Q&A engine uses pgvector semantic search when an OpenAI API key is provided — meaning "how do I log today's work" correctly matches "how do I create a daily log" even with zero shared words. Without pgvector, it falls back to keyword matching that still works well for most questions.</p>`,
+    what: [
+      { icon: '🌀', title: 'SorenGreeting', desc: 'Animated orb with breathing glow and wave bars. Shows a personalized greeting after identity setup.' },
+      { icon: '🎯', title: 'SorenActions', desc: '2x2 action card grid. Tapping a card navigates to a product route or triggers a built-in flow.' },
+      { icon: '🎙️', title: 'Voice input', desc: 'Web Speech API on browser. Capacitor native speech recognition on iOS/Android. Auto-submits after 800ms silence.' },
+      { icon: '🧠', title: 'pgvector Q&A', desc: 'Semantic similarity search with OpenAI embeddings. "Log today\'s work" matches "create a daily log" even with no shared words. Keyword fallback included.' },
+      { icon: '📄', title: 'Portfolio PDF', desc: 'Real PDF generation via pdf-lib. Claude Haiku writes the professional summary. Stats, skills, header included. ~$0.01 per PDF.' },
+    ],
+    resolution: '✓ Two files to integrate: one page component, one API router mount. 200 Q&A pairs included for construction. Swap in your own for any industry.',
+    install: 'pnpm add @varshylinc/soren-screen',
+    npm: 'https://npmjs.com/package/@varshylinc/soren-screen',
+    github: 'https://github.com/VagishKapila/varshyl-toolkit/tree/main/packages/soren-screen',
+  },
+  'cloud-storage-picker': {
+    pkg: '@varshylinc/cloud-storage-picker · v0.1.0',
+    title: 'The file nobody could attach — and seven integrations that became one',
+    story: `<p>A contractor wanted to attach a PDF permit to a daily log. The permit was in Google Drive. The app only accepted files from the device's photo library. The contractor exported the PDF to their phone, navigated to the app, attached it, and the process took four minutes. They stopped attaching documents.</p>
+
+<p>Building proper cloud storage integration — where users can pick files from wherever they actually keep them — means building seven separate integrations. Google Drive has its own OAuth flow, its own picker SDK, its own file metadata format. Dropbox has its Chooser SDK. Box has its Content Picker. OneDrive has the Microsoft File Picker v8. iCloud is available natively on iOS through the Files picker. Each one has different authentication patterns, different SDK loading strategies, and different file object shapes.</p>
+
+<p>This package provides one component that handles all of them and returns a standardized <code>CloudFile</code> object regardless of provider. Drop in <code>CloudStoragePicker</code>, pass a list of providers, handle <code>onFilePicked</code>. Users see a grid of provider options appropriate for their platform — iCloud only appears on iOS, for example. When users paste a URL instead of picking a file, the package automatically detects the provider from the URL structure and the file type from the extension.</p>
+
+<p>Files over 25MB automatically convert from <code>source: 'uploaded'</code> to <code>source: 'linked'</code> — the file stays on the provider and is accessed via URL rather than being transferred to your servers. This is the right behavior for large files and happens without any extra configuration.</p>`,
+    what: [
+      { icon: '📁', title: 'CloudStoragePicker', desc: 'Bottom sheet with a 2-column provider grid. Unavailable providers are shown dimmed. Handles the full pick flow.' },
+      { icon: '🔗', title: 'LinkInput', desc: 'Paste any URL — provider and file type are detected automatically from the URL structure.' },
+      { icon: '📦', title: 'Unified CloudFile', desc: 'One object shape regardless of provider: id, name, provider, mimeType, fileType, size, URL, and source.' },
+      { icon: '⚠️', title: 'FileSizeWarning', desc: 'Files over 25MB automatically convert to linked source. No extra configuration.' },
+      { icon: '🌐', title: 'Platform detection', desc: 'getAvailableProviders() automatically filters by iOS, Android, or web — showing only what works on the current platform.' },
+    ],
+    resolution: '✓ Google Drive, Dropbox, Box, iCloud, OneDrive, device files, and link paste. One component. One CloudFile object. All platforms.',
+    install: 'pnpm add @varshylinc/cloud-storage-picker',
+    npm: 'https://npmjs.com/package/@varshylinc/cloud-storage-picker',
+    github: 'https://github.com/VagishKapila/varshyl-toolkit/tree/main/packages/cloud-storage-picker',
+  },
+  'ui-inputs': {
+    pkg: '@varshylinc/ui-inputs · v0.1.1',
+    title: 'The email autocorrect that corrupted addresses — and the five details most developers miss',
+    story: `<p>An iOS app was receiving support tickets from users who could not log in. Their passwords were correct. Their emails were correct. But they could not authenticate. The cause was autocorrect.</p>
+
+<p>An email input without <code>autocorrect="off"</code> on iOS will silently modify what the user types. "vagish@varshyl.com" becomes "vagish@Varshyl.com" — iOS capitalizes the domain. Or autocorrect changes "vagish" to "Vagina" because it does not recognize the name. The user does not notice. They submit the form. The account is created with the corrupted email address. When they try to log in the next day with their actual email, authentication fails.</p>
+
+<p>This is one of five mobile keyboard details that developers consistently miss. Search inputs should show the "Search" key instead of "Return." Address inputs should capitalize the first letter of each word and offer address autocomplete. Password inputs should tell the browser whether to fill an existing saved password or offer to save a new one — the difference between <code>autocomplete="current-password"</code> and <code>autocomplete="new-password"</code> determines whether your password manager fills the field or prompts to save it.</p>
+
+<p>Each of these details is small. None of them are complicated once you know about them. All of them make the app feel unpolished when they are wrong. This package handles all five correctly in every component, consistently, so you never have to remember them.</p>`,
+    what: [
+      { icon: '✉️', title: 'VarshylEmailInput', desc: 'autocorrect="off", autocapitalize="none", spellCheck={false}, type="email". Email keyboard on mobile. No autocorrect corruption.' },
+      { icon: '🔑', title: 'VarshylPasswordInput', desc: 'mode="signin" fills saved password. mode="signup" offers to save new password. Show/hide toggle preserves autocomplete attribute.' },
+      { icon: '🏠', title: 'VarshylAddressInput', desc: 'Word capitalization, autocomplete="street-address". Address suggestions appear on browsers and mobile OS that support it.' },
+      { icon: '🔍', title: 'VarshylSearchInput', desc: 'type="search" shows the Search key instead of Return on mobile keyboards. No autocorrect.' },
+      { icon: '📝', title: 'VarshylTextInput', desc: 'Textarea with autocorrect and sentence capitalization. For natural language fields where correct spelling matters.' },
+    ],
+    resolution: '✓ All five input types with correct mobile keyboard defaults. Password manager integration works. Email autocorrect disabled. Consistent design system.',
+    install: 'pnpm add @varshylinc/ui-inputs',
+    npm: 'https://npmjs.com/package/@varshylinc/ui-inputs',
+    github: 'https://github.com/VagishKapila/varshyl-toolkit/tree/main/packages/ui-inputs',
+  },
+};
+
+// ── MODAL LOGIC ──
+function openModal(pkgKey) {
+  const d = PACKAGES[pkgKey];
+  if (!d) return;
+
+  document.getElementById('modalPkg').textContent = d.pkg;
+  document.getElementById('modalTitle').textContent = d.title;
+
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-section">
+      <div class="modal-section-label">The story</div>
+      <div class="modal-story">${d.story}</div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">What's included</div>
+      <div class="modal-what-list">
+        ${d.what.map(w => `
+          <div class="modal-what-item">
+            <div class="modal-what-icon">${w.icon}</div>
+            <div class="modal-what-text">
+              <strong>${w.title}</strong>
+              ${w.desc}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">The resolution</div>
+      <div class="modal-resolution">${d.resolution}</div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">Install</div>
+      <div class="modal-install-block">
+        <div class="modal-install-code">
+          <span>$</span> ${d.install}
+        </div>
+        <button class="modal-copy-btn" onclick="copyInstall(this, '${d.install}')">Copy</button>
+      </div>
+      <div class="modal-footer-actions" style="margin-top:20px;">
+        <a href="${d.npm}" target="_blank" class="modal-btn-primary">
+          View on npm ↗
+        </a>
+        <a href="${d.github}" target="_blank" class="modal-btn-ghost">
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOnBg(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function copyInstall(btn, text) {
+  navigator.clipboard?.writeText(text).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = '✓ Copied';
+    setTimeout(() => { btn.textContent = orig; }, 2000);
+  });
+}
+
+// ── WIRE UP CARDS ──
+// Map card titles to package keys
+const CARD_MAP = {
+  'The iPad that locked out every user': 'auth-social',
+  'Rejected for missing seven words': 'mobile-payments',
+  'The boolean that cannot win a court case': 'onboarding-consent-engine',
+  '12% push delivery. Cause: three years of dead tokens.': 'notifications',
+  'The build that passed. The app that broke.': 'capacitor-build-verify',
+  'The AI assistant that took four weeks to build correctly': 'soren-screen',
+  'The file nobody could attach.': 'cloud-storage-picker',
+  'The email autocorrect nobody caught.': 'ui-inputs',
+  'The invite that never arrived.': 'team-management',
+};
+
+// Pain cards — click anywhere on card
+document.querySelectorAll('.pain-card').forEach(card => {
+  const titleEl = card.querySelector('.pain-title');
+  if (!titleEl) return;
+  const title = titleEl.textContent.trim();
+  const pkgKey = CARD_MAP[title];
+  if (pkgKey) {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.copy-btn')) return; // don't open modal when copying
+      openModal(pkgKey);
+    });
+    card.setAttribute('title', 'Click to read the full story');
+  }
+});
+
+// Order cards — click to open modal
+document.querySelectorAll('.order-card').forEach(card => {
+  const pkgEl = card.querySelector('.order-pkg');
+  if (!pkgEl) return;
+  const pkgKey = pkgEl.textContent.trim();
+  if (PACKAGES[pkgKey]) {
+    card.addEventListener('click', () => openModal(pkgKey));
+  }
+});
+
+// Footer links — click to open modal
+document.querySelectorAll('.f-link').forEach(link => {
+  const text = link.textContent.trim();
+  if (PACKAGES[text]) {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(text);
+    });
+  }
+});
+
+// Copy buttons on inline install blocks
 function copy(btn, text) {
   navigator.clipboard?.writeText(text).then(() => {
     const orig = btn.textContent;
