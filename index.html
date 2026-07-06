@@ -1243,6 +1243,117 @@ footer {
   </div>
 </section>
 
+<!-- GEO AUDIT -->
+<section id="geo-audit" style="background:#ffffff;padding:100px 0 92px;">
+  <style>
+    .geo-audit-wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .geo-audit-label { text-transform: uppercase; letter-spacing: 0.14em; font: 700 12px/1 'JetBrains Mono', monospace; color: #4F46E5; margin-bottom: 14px; }
+    .geo-audit-title { margin: 0 0 12px; color: #0B1324; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(34px, 5vw, 48px); line-height: 1.06; }
+    .geo-audit-sub { margin: 0 0 28px; color: #6B7280; font-size: 18px; line-height: 1.5; max-width: 760px; }
+    .geo-audit-card { background: #fff; border-radius: 20px; box-shadow: 0 18px 48px rgba(15, 23, 42, 0.12); border: 1px solid rgba(79,70,229,0.15); padding: 22px; }
+    .geo-audit-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+    .geo-audit-input { width: 100%; height: 52px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.7); padding: 0 14px; font-size: 16px; color: #0B1324; }
+    .geo-audit-input:focus { outline: none; border-color: #0B1324; box-shadow: 0 0 0 3px rgba(11,19,36,0.12); }
+    .geo-audit-btn { min-width: 160px; height: 52px; border: 0; border-radius: 12px; background: #0B1324; color: #fff; font: 700 15px/1 'Inter', sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .geo-audit-btn:disabled { opacity: 0.72; cursor: wait; }
+    .geo-audit-spinner { width: 14px; height: 14px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; animation: geoSpin 0.8s linear infinite; display: none; }
+    .geo-audit-error { margin-top: 10px; color: #b91c1c; font-size: 14px; min-height: 18px; }
+    .geo-audit-examples-label { margin: 28px 0 12px; text-transform: uppercase; letter-spacing: 0.12em; color: #4F46E5; font: 700 11px/1 'JetBrains Mono', monospace; }
+    .geo-audit-examples { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .geo-audit-example { border: 1px solid rgba(148,163,184,0.28); border-radius: 14px; padding: 14px; background: #fff; }
+    .geo-audit-example-head { font: 700 14px/1.35 'Inter', sans-serif; color: #0B1324; margin-bottom: 6px; }
+    .geo-audit-example-score { font: 700 13px/1 'JetBrains Mono', monospace; color: #4338CA; margin-bottom: 8px; }
+    .geo-audit-example ul { margin: 0; padding-left: 18px; color: #6B7280; font-size: 12px; line-height: 1.5; }
+    .geo-audit-results { display: none; margin-top: 24px; border: 1px solid rgba(79,70,229,0.15); border-radius: 18px; padding: 22px; background: linear-gradient(180deg, rgba(248,250,252,0.92), #fff); }
+    .geo-audit-score-wrap { text-align: center; margin-bottom: 20px; }
+    .geo-audit-score-circle { margin: 0 auto; width: 120px; height: 120px; border-radius: 999px; display: grid; place-items: center; color: #fff; font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; font-weight: 700; }
+    .geo-audit-grade { margin-top: 10px; color: #0B1324; font: 700 18px/1 'Inter', sans-serif; }
+    .geo-audit-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .geo-audit-check { border: 1px solid rgba(148,163,184,0.24); border-radius: 12px; padding: 10px 12px; background: #fff; }
+    .geo-audit-check-main { display: flex; justify-content: space-between; gap: 8px; color: #0B1324; font-size: 14px; line-height: 1.4; }
+    .geo-audit-check-tip { margin-top: 6px; color: #B45309; font-size: 12px; font-style: italic; line-height: 1.35; }
+    .geo-audit-fixes { display: none; margin-top: 16px; background: rgba(249,115,22,0.07); border: 1px solid rgba(249,115,22,0.26); border-radius: 12px; padding: 12px 14px; }
+    .geo-audit-fixes h4 { margin: 0 0 8px; color: #9A3412; font-size: 14px; }
+    .geo-audit-fixes ol { margin: 0; padding-left: 20px; color: #9A3412; font-size: 13px; line-height: 1.45; }
+    .geo-audit-cta { display: none; margin-top: 16px; border-radius: 14px; background: #0B1324; color: #fff; padding: 14px; }
+    .geo-audit-code { margin-top: 9px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; padding: 10px 12px; font: 700 13px/1.2 'JetBrains Mono', monospace; }
+    .geo-audit-code button { border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; background: transparent; color: #fff; padding: 6px 10px; cursor: pointer; font-size: 12px; }
+    .geo-audit-next { margin-top: 8px; font-size: 12px; color: rgba(255,255,255,0.78); font-family: 'JetBrains Mono', monospace; }
+    @keyframes geoSpin { to { transform: rotate(360deg); } }
+    @media (max-width: 900px) {
+      .geo-audit-examples, .geo-audit-checks, .geo-audit-row { grid-template-columns: 1fr; }
+      .geo-audit-btn { width: 100%; }
+    }
+  </style>
+  <div class="geo-audit-wrap">
+    <div class="geo-audit-label">GEO Audit</div>
+    <h2 class="geo-audit-title">Is your product readable by AI?</h2>
+    <p class="geo-audit-sub">Paste your URL and find out in seconds. Free. No account needed.</p>
+
+    <div class="geo-audit-card">
+      <div class="geo-audit-row">
+        <input id="geoAuditInput" class="geo-audit-input" placeholder="https://yourproduct.com" />
+        <button id="geoAuditBtn" class="geo-audit-btn" type="button">
+          <span id="geoAuditBtnText">Run Audit</span>
+          <span id="geoAuditSpinner" class="geo-audit-spinner"></span>
+        </button>
+      </div>
+      <div id="geoAuditError" class="geo-audit-error"></div>
+
+      <div class="geo-audit-examples-label">Examples</div>
+      <div class="geo-audit-examples" id="geoAuditExamples">
+        <div class="geo-audit-example">
+          <div class="geo-audit-example-head">jobsiteintelai.com</div>
+          <div class="geo-audit-example-score">87/100 — B</div>
+          <ul>
+            <li>JSON-LD + OG complete</li>
+            <li>Twitter card present</li>
+            <li>Missing llms.txt</li>
+          </ul>
+        </div>
+        <div class="geo-audit-example">
+          <div class="geo-audit-example-head">example-startup.com</div>
+          <div class="geo-audit-example-score">34/100 — F</div>
+          <ul>
+            <li>No robots AI crawler rules</li>
+            <li>No structured schema</li>
+            <li>Missing sitemap.xml</li>
+          </ul>
+        </div>
+        <div class="geo-audit-example">
+          <div class="geo-audit-example-head">varshyl-toolkit-site</div>
+          <div class="geo-audit-example-score">92/100 — A</div>
+          <ul>
+            <li>Strong metadata coverage</li>
+            <li>Valid canonical + headings</li>
+            <li>Schema entities included</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="geoAuditResults" class="geo-audit-results">
+        <div class="geo-audit-score-wrap">
+          <div id="geoAuditScoreCircle" class="geo-audit-score-circle">0</div>
+          <div id="geoAuditGrade" class="geo-audit-grade">Grade —</div>
+        </div>
+        <div id="geoAuditChecks" class="geo-audit-checks"></div>
+        <div id="geoAuditFixes" class="geo-audit-fixes">
+          <h4>Quick wins to improve your score:</h4>
+          <ol id="geoAuditFixesList"></ol>
+        </div>
+        <div id="geoAuditCta" class="geo-audit-cta">
+          <div style="font-weight:700;">Fix all of these automatically:</div>
+          <div class="geo-audit-code">
+            <code id="geoAuditInstallCmd">pnpm add @varshylinc/geo</code>
+            <button id="geoAuditCopyBtn" type="button">Copy</button>
+          </div>
+          <div class="geo-audit-next">Then run: npx varshyl-geo init</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PAIN POINTS -->
 <section class="pain-section" id="tools">
   <div class="section-eyebrow">The tools</div>
@@ -2111,6 +2222,172 @@ function copy(btn, text) {
     setTimeout(() => { btn.textContent = orig; btn.style.color = ''; }, 2000);
   });
 }
+
+// ── GEO AUDIT WIDGET ──
+const GEO_AUDIT_API = 'https://toolkit-demo-host-production.up.railway.app/api/geo-audit';
+const GEO_AUDIT_SCORE_COLORS = { AB: '#10B981', C: '#F59E0B', DF: '#EF4444' };
+
+function geoAuditFetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(url, { ...options, signal: controller.signal })
+    .finally(() => clearTimeout(timer));
+}
+
+function geoAuditValidUrl(url) {
+  return /^https?:\/\/.+/i.test((url || '').trim());
+}
+
+function geoAuditSetLoading(loading) {
+  const btn = document.getElementById('geoAuditBtn');
+  const text = document.getElementById('geoAuditBtnText');
+  const spinner = document.getElementById('geoAuditSpinner');
+  btn.disabled = loading;
+  text.textContent = loading ? 'Checking...' : 'Run Audit';
+  spinner.style.display = loading ? 'inline-block' : 'none';
+}
+
+function geoAuditSetError(message) {
+  document.getElementById('geoAuditError').textContent = message || '';
+}
+
+function geoAuditAnimateScore(target) {
+  const scoreNode = document.getElementById('geoAuditScoreCircle');
+  const start = performance.now();
+  const from = 0;
+  const duration = 1000;
+  function tick(now) {
+    const progress = Math.min(1, (now - start) / duration);
+    const value = Math.round(from + (target - from) * progress);
+    scoreNode.textContent = String(value);
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function geoAuditRenderChecks(checks = []) {
+  const container = document.getElementById('geoAuditChecks');
+  container.innerHTML = checks.map((check) => {
+    const icon = check.passed ? '✅' : '❌';
+    const tip = check.passed ? '' : `<div class="geo-audit-check-tip">${check.tip}</div>`;
+    return `
+      <div class="geo-audit-check">
+        <div class="geo-audit-check-main">
+          <span>${icon} ${check.name}</span>
+          <strong>${check.points}/${check.maxPoints}</strong>
+        </div>
+        ${tip}
+      </div>
+    `;
+  }).join('');
+}
+
+function geoAuditRenderResult(payload) {
+  const score = Number(payload.score || 0);
+  const grade = String(payload.grade || 'F');
+  const color = (grade === 'A' || grade === 'B')
+    ? GEO_AUDIT_SCORE_COLORS.AB
+    : (grade === 'C' ? GEO_AUDIT_SCORE_COLORS.C : GEO_AUDIT_SCORE_COLORS.DF);
+
+  const scoreCircle = document.getElementById('geoAuditScoreCircle');
+  scoreCircle.style.background = color;
+  scoreCircle.style.boxShadow = `0 10px 28px ${color}55`;
+  document.getElementById('geoAuditGrade').textContent = `Grade ${grade}`;
+  geoAuditAnimateScore(score);
+  geoAuditRenderChecks(Array.isArray(payload.checks) ? payload.checks : []);
+
+  const fixesWrap = document.getElementById('geoAuditFixes');
+  const fixesList = document.getElementById('geoAuditFixesList');
+  const fixes = Array.isArray(payload.topFixes) ? payload.topFixes.slice(0, 3) : [];
+  if (score < 100 && fixes.length) {
+    fixesWrap.style.display = 'block';
+    fixesList.innerHTML = fixes.map((fix) => `<li>${fix}</li>`).join('');
+  } else {
+    fixesWrap.style.display = 'none';
+    fixesList.innerHTML = '';
+  }
+
+  const cta = document.getElementById('geoAuditCta');
+  const installCmd = String(payload.installCommand || 'pnpm add @varshylinc/geo');
+  const hasFailedCheck = Array.isArray(payload.checks) && payload.checks.some((check) => !check.passed);
+  if (hasFailedCheck) {
+    cta.style.display = 'block';
+    document.getElementById('geoAuditInstallCmd').textContent = installCmd;
+  } else {
+    cta.style.display = 'none';
+  }
+
+  document.getElementById('geoAuditResults').style.display = 'block';
+}
+
+async function runGeoAudit() {
+  const input = document.getElementById('geoAuditInput');
+  const rawUrl = input.value.trim();
+  geoAuditSetError('');
+
+  if (!geoAuditValidUrl(rawUrl)) {
+    geoAuditSetError('Please enter a valid URL starting with https://');
+    return;
+  }
+
+  geoAuditSetLoading(true);
+  try {
+    const response = await geoAuditFetchWithTimeout(GEO_AUDIT_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: rawUrl }),
+    }, 15000);
+
+    let payload = null;
+    try {
+      payload = await response.json();
+    } catch {
+      payload = null;
+    }
+
+    if (!response.ok) {
+      if (payload && payload.error === 'Cannot reach URL') {
+        geoAuditSetError('Could not reach that URL. Is it public?');
+      } else {
+        geoAuditSetError('Unable to reach audit service. Try again.');
+      }
+      return;
+    }
+
+    if (payload && payload.error === 'Cannot reach URL') {
+      geoAuditSetError('Could not reach that URL. Is it public?');
+      return;
+    }
+
+    if (!payload || typeof payload.score !== 'number') {
+      geoAuditSetError('Unable to reach audit service. Try again.');
+      return;
+    }
+
+    geoAuditRenderResult(payload);
+  } catch {
+    geoAuditSetError('Unable to reach audit service. Try again.');
+  } finally {
+    geoAuditSetLoading(false);
+  }
+}
+
+document.getElementById('geoAuditBtn')?.addEventListener('click', runGeoAudit);
+document.getElementById('geoAuditInput')?.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') runGeoAudit();
+});
+document.getElementById('geoAuditCopyBtn')?.addEventListener('click', async (event) => {
+  const btn = event.currentTarget;
+  const cmd = document.getElementById('geoAuditInstallCmd').textContent || 'pnpm add @varshylinc/geo';
+  try {
+    await navigator.clipboard?.writeText(cmd);
+    const prev = btn.textContent;
+    btn.textContent = 'Copied';
+    setTimeout(() => { btn.textContent = prev; }, 1500);
+  } catch {
+    geoAuditSetError('Unable to copy right now. Copy the command manually.');
+  }
+});
 
 // Scroll reveal
 const reveal = new IntersectionObserver((entries) => {
