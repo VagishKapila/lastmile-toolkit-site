@@ -12,3 +12,17 @@ Allow: /
 
 User-agent: Google-Extended
 Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+Sitemap: https://vagishkapila.github.io/lastmile-toolkit-site/sitemap.xml
